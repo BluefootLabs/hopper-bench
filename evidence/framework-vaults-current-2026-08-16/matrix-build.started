@@ -1,0 +1,16 @@
+﻿{
+    "schema":  "hopper.framework-matrix-build-marker.v2",
+    "artifactsAbsent":  true,
+    "diagnostic":  false,
+    "normalizedReleaseProfile":  {
+                                     "optLevel":  3,
+                                     "lto":  false,
+                                     "cargoBuildSbfLtoFlag":  false,
+                                     "codegenUnits":  1,
+                                     "overflowChecks":  false,
+                                     "buildOverrideOptLevel":  3,
+                                     "buildOverrideCodegenUnits":  1,
+                                     "buildOverrideIncremental":  false
+                                 },
+    "createdAt":  "2026-08-16T12:50:25.1491969Z"
+}

@@ -1,0 +1,2 @@
+# Retained benchmark evidence is hash-addressed and must preserve exact bytes.
+evidence/** -text

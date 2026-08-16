@@ -9,8 +9,14 @@ https://github.com/BluefootLabs/Hopper-Solana-Zero-copy-State-Framework
 
 ## Status
 
-> **Benchmark lab.** Numbers in this repo are for local regression tracking and
-> should be regenerated before publishing public performance claims.
+> **Clean current-matrix evidence retained.** The strict 2026-08-16 vault run is
+> publishable evidence for its exact five fixtures, pins, toolchain, and shared
+> Mollusk scenarios. Its checksummed archive and full provenance are checked in under
+> `evidence/framework-vaults-current-2026-08-16`.
+
+This status applies only to the current five-framework vault matrix. The
+historical primitive budgets in `cu_baselines.toml` still require a pinned
+Hopper 0.3 refresh before they support current publication claims.
 
 The main Hopper framework crates were folded back into the main repo. This repo
 stays separate because the benchmark lab has a different lifecycle, dependencies,
@@ -30,6 +36,7 @@ and CI surface.
 | `anchor-vault` | Legacy opt-in Anchor comparator. |
 | `competitors.lock` | Exact source revisions for the current matrix. |
 | `.github/workflows/current-framework-matrix.yml` | Manual clean-run evidence and archive lane. |
+| `evidence/framework-vaults-current-2026-08-16` | Retained publishable five-framework report, provenance, binaries, manifest, and checksummed ZIP. |
 | `lazy-dispatch-vault` | Hopper eager vs lazy entrypoint benchmark. |
 | `docker` | Local validator docker-compose setup. |
 | `measure.sh` / `measure.ps1` | Local benchmark wrappers. |
@@ -95,6 +102,29 @@ profile, repository commits, clean-tree provenance, and exact build commands.
 compiler directly, so a different local or CI builder cannot produce
 publishable evidence.
 
+### Verified clean run, 2026-08-16
+
+The retained run used Hopper commit
+`8696640aad613b081c66e77f13ff679c6d4d1967` and hopper-bench commit
+`af5bc95961a8a8b807a194a7d9fd1cd1249393c5`. Provenance records both trees as
+clean at the start and end, all expected binaries absent before building, five
+fresh builds, `publishable: true`, and `diagnostic: false`.
+
+| Framework | Deposit CU | Delta vs Hopper | Withdraw CU | Delta vs Hopper | Binary bytes |
+|---|---:|---:|---:|---:|---:|
+| Hopper | 1,578 | 0 | 424 | 0 | 9,032 |
+| Pinocchio | 3,697 | +2,119 | 2,542 | +2,118 | 7,512 |
+| Quasar | 1,755 | +177 | 593 | +169 | 5,784 |
+| Anchor v2 | 1,785 | +207 | 615 | +191 | 6,432 |
+| Star Frame | 3,837 | +2,259 | 2,624 | +2,200 | 83,216 |
+
+Each value is the integer mean of 8 deterministic samples. All five binaries
+used the same program ID and passed all six rejection probes, for 30 of 30
+gates. The exact report and caveats are in the
+[retained evidence README](evidence/framework-vaults-current-2026-08-16/README.md).
+The evidence ZIP has SHA-256
+`c64af2460bcbfc0a9a3b8e5a7d8ecdbaa73ff34b7b5d20b0f17e89e44a84f747`.
+
 The evidence archive contains the reports, hash manifest, build marker, runner,
 resolved runner dependency tree, wrapper, workflow, fixture sources, relevant
 Cargo lockfiles, and all five measured `.so` files. A separate `.sha256`
@@ -114,9 +144,9 @@ investigations remain possible without being mislabeled as publication evidence:
   -Diagnostic
 ```
 
-After both repositories are committed, the manual `Current five-framework
-matrix` GitHub workflow performs the clean build and retains the complete
-evidence directory as a workflow artifact.
+The manual `Current five-framework matrix` GitHub workflow remains the clean
+reproduction lane and retains each complete output directory as a workflow
+artifact. The verified 2026-08-16 output is also tracked in this repository.
 
 ## Legacy partial comparison
 

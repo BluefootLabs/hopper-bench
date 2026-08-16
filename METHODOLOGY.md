@@ -1,9 +1,10 @@
 # Cross-Framework Benchmark Methodology
 
 This repository implements the five-framework evidence lane requested by
-internal Hopper safety-review item **D4** ("Benchmark suite across frameworks"). D4 is
-not closed until a clean committed run has produced and retained a publishable
-archive. This document describes the current runner exactly.
+internal Hopper safety-review item **D4** ("Benchmark suite across frameworks").
+The clean committed run dated 2026-08-16 produced and retained a publishable
+archive, closing the five-framework evidence requirement for this exact
+snapshot. This document describes the runner and retained result exactly.
 
 ## Goals
 
@@ -114,6 +115,30 @@ CU in this fixture.
 The runner does not currently emit stack-frame measurements, public-cluster
 latency, or throughput. Those must not be inferred from this report.
 
+## Retained clean run
+
+The tracked
+[`evidence/framework-vaults-current-2026-08-16`](evidence/framework-vaults-current-2026-08-16/README.md)
+directory is the exact successful output from the strict 2026-08-16 run. Its
+provenance records `publishable: true`, `diagnostic: false`, clean Hopper and
+hopper-bench trees before and after execution, no pre-existing artifacts, and
+five fresh SBF builds.
+
+| Framework | Deposit CU | Delta vs Hopper | Withdraw CU | Delta vs Hopper | Binary bytes |
+|---|---:|---:|---:|---:|---:|
+| Hopper | 1,578 | 0 | 424 | 0 | 9,032 |
+| Pinocchio | 3,697 | +2,119 | 2,542 | +2,118 | 7,512 |
+| Quasar | 1,755 | +177 | 593 | +169 | 5,784 |
+| Anchor v2 | 1,785 | +207 | 615 | +191 | 6,432 |
+| Star Frame | 3,837 | +2,259 | 2,624 | +2,200 | 83,216 |
+
+These are integer means across the 8 deterministic cases described above. All
+five rows used one shared program ID and passed all 30 required rejection gates.
+The run consumed Hopper commit
+`8696640aad613b081c66e77f13ff679c6d4d1967` and hopper-bench commit
+`af5bc95961a8a8b807a194a7d9fd1cd1249393c5`. The evidence ZIP has SHA-256
+`c64af2460bcbfc0a9a3b8e5a7d8ecdbaa73ff34b7b5d20b0f17e89e44a84f747`.
+
 ## Pinning and provenance
 
 | Component | Where pinned |
@@ -153,7 +178,8 @@ The evidence bundle contains:
 - a relative-path SHA-256 manifest.
 
 The wrapper creates `framework-vault-evidence.zip` and a separate `.sha256`
-checksum. The manual GitHub workflow retains the entire output directory.
+checksum. The manual GitHub workflow retains the entire output directory, and
+the verified 2026-08-16 output is tracked under `evidence/`.
 
 ## Running the strict matrix
 

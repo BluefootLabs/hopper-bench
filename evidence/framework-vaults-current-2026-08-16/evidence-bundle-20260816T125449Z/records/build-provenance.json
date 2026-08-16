@@ -1,0 +1,196 @@
+﻿{
+    "schema":  "hopper.framework-matrix-provenance.v2",
+    "generatedAt":  "2026-08-16T12:54:49.7312434Z",
+    "publishable":  true,
+    "diagnostic":  false,
+    "freshBuildRequired":  true,
+    "artifactsAbsentBeforeBuild":  true,
+    "normalizedReleaseProfile":  {
+                                     "optLevel":  3,
+                                     "lto":  false,
+                                     "cargoBuildSbfLtoFlag":  false,
+                                     "codegenUnits":  1,
+                                     "overflowChecks":  false,
+                                     "buildOverrideOptLevel":  3,
+                                     "buildOverrideCodegenUnits":  1,
+                                     "buildOverrideIncremental":  false
+                                 },
+    "sharedProgramId":  "33333333333333333333333333333333333333333333",
+    "cargoBuildSbf":  "cargo-build-sbf 4.1.0\nplatform-tools v1.54\n",
+    "sbfRustc":  "rustc 1.89.0-dev",
+    "rustc":  "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "cargo":  "cargo 1.96.0 (30a34c682 2026-05-25)\nrelease: 1.96.0\ncommit-hash: 30a34c6821b57de0aaec83a901aca39f88f6778c\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.19.0-DEV (sys:0.4.87+curl-8.19.0 vendored ssl:Schannel)\nos: Windows 10.0.26200 (Windows 11 Core) [64-bit]",
+    "powerShell":  "5.1.26100.9168",
+    "operatingSystem":  "Microsoft Windows NT 10.0.26200.0",
+    "runnerOs":  null,
+    "runnerArch":  null,
+    "githubActionsImageOs":  null,
+    "githubActionsImageVersion":  null,
+    "hopperCommit":  "8696640aad613b081c66e77f13ff679c6d4d1967",
+    "hopperTreeCleanAtStart":  true,
+    "hopperTreeCleanAtEnd":  true,
+    "benchmarkCommit":  "af5bc95961a8a8b807a194a7d9fd1cd1249393c5",
+    "benchmarkTreeCleanAtStart":  true,
+    "benchmarkTreeCleanAtEnd":  true,
+    "competitorPinsSha256":  "0f85c680a08ee5d5a3cc71a0f4be0e4f68ecd10ef9892b87f32f8f56ea675024",
+    "runnerDependencyGraphSha256":  "391da3b31bb899d6cdfcd9c8070279f95e5de7cdd0b1f6e8517f99308ed035d6",
+    "declaredHostRust":  "1.96.0",
+    "runnerRuntimePins":  [
+                              {
+                                  "package":  "mollusk-svm",
+                                  "version":  "0.15.0",
+                                  "checksum":  "7926024cefb20fe555c34ccf66ab3e9e8fd407e8399149ce386b86999c967253"
+                              },
+                              {
+                                  "package":  "mollusk-svm-error",
+                                  "version":  "0.15.0",
+                                  "checksum":  "2566d4c2c6c4aa51b95d70d71fdd2a2d8519d2bb790356d11f2d13608c2f2a0e"
+                              },
+                              {
+                                  "package":  "mollusk-svm-result",
+                                  "version":  "0.15.0",
+                                  "checksum":  "d466fd9a244ca531289a707ae68e9720b1fbbb87989ee4e859f3e848c3561806"
+                              },
+                              {
+                                  "package":  "solana-account",
+                                  "version":  "4.3.1",
+                                  "checksum":  "385cad928d576683db3afef1b88d00a31a7126cc9f6f3f0c9f6b2d181437f53c"
+                              },
+                              {
+                                  "package":  "solana-address",
+                                  "version":  "2.6.1",
+                                  "checksum":  "39c93e262f671bf402e1040e4a7e40b05d81da5956c7681948c975a0997517bb"
+                              },
+                              {
+                                  "package":  "solana-instruction",
+                                  "version":  "3.4.0",
+                                  "checksum":  "37ebb0ffd19263051bc3f683fcc086134b8ff23af894dcb63f7563c7137b42f1"
+                              },
+                              {
+                                  "package":  "solana-pubkey",
+                                  "version":  "4.2.1",
+                                  "checksum":  "6ab5a422939ca3b81180f79c87f43600728e4c5513d6034902675f96df25d033"
+                              },
+                              {
+                                  "package":  "solana-bpf-loader-program",
+                                  "version":  "4.2.1",
+                                  "checksum":  "fba6be8c60af6076de7e40e54a0ad9d88ad5f7004ecf9be5e93d296dd9b0cbe3"
+                              },
+                              {
+                                  "package":  "solana-program-runtime",
+                                  "version":  "4.2.1",
+                                  "checksum":  "99a3895314c34396758131a8af156944453ebe18e70d2a5cde67eec899df48a1"
+                              },
+                              {
+                                  "package":  "solana-compute-budget",
+                                  "version":  "4.2.1",
+                                  "checksum":  "508ef8407ce095d146830943bab8dccbbc6d581615e1de8d449565d16eae3aff"
+                              },
+                              {
+                                  "package":  "solana-svm-feature-set",
+                                  "version":  "4.2.1",
+                                  "checksum":  "bda42b13c4748e47af89010e16a4391e1901be860beb93eedc0ccab66795fe50"
+                              },
+                              {
+                                  "package":  "solana-transaction-context",
+                                  "version":  "4.2.1",
+                                  "checksum":  "855e7e2bf38f3a8e18c9dc1f2a4d2fd947f52c81f4e3b73077a3827582be6e03"
+                              },
+                              {
+                                  "package":  "solana-system-program",
+                                  "version":  "4.2.1",
+                                  "checksum":  "ba583e7a473426fab4c0b17fde848a6bb798b1ede5a14c4f13a3494a2e748fc6"
+                              },
+                              {
+                                  "package":  "solana-syscalls",
+                                  "version":  "4.2.1",
+                                  "checksum":  "6976ef46df8e2fd9ce7cc6396a6cf29bcc37c882def849e7d6bc48bd621c88f8"
+                              },
+                              {
+                                  "package":  "solana-sbpf",
+                                  "version":  "0.21.1",
+                                  "checksum":  "d777d7a89267dd133e985113c7e7f820fb7cfd9123a4a350cf8b39ebae1920bc"
+                              }
+                          ],
+    "sourceRevisions":  {
+                            "hopper":  "8696640aad613b081c66e77f13ff679c6d4d1967",
+                            "pinocchio":  "crates.io pinocchio 0.11.2 + pinocchio-system 0.6.1 (checksums in competitors.lock); fixture af5bc95961a8a8b807a194a7d9fd1cd1249393c5",
+                            "quasar":  "03617018c2665340abc63dc9f7becda55a25ce48 (0.1.0); fixture af5bc95961a8a8b807a194a7d9fd1cd1249393c5",
+                            "anchor-v2":  "e8d0e47d3ad3825982a399ef9d2769bc1f124259 (unpublished v2 alpha snapshot; source package 2.0.0-rc.1); fixture af5bc95961a8a8b807a194a7d9fd1cd1249393c5",
+                            "star-frame":  "6936d582a942760b67728059be651473645ee099 (0.30.0); fixture af5bc95961a8a8b807a194a7d9fd1cd1249393c5"
+                        },
+    "builds":  [
+                   {
+                       "framework":  "hopper",
+                       "manifest":  "examples/hopper-parity-vault/Cargo.toml",
+                       "command":  "cargo build-sbf --manifest-path \u003croot\u003e/examples/hopper-parity-vault/Cargo.toml -- --locked",
+                       "elapsedMs":  10193
+                   },
+                   {
+                       "framework":  "pinocchio",
+                       "manifest":  "pinocchio-vault/Cargo.toml",
+                       "command":  "cargo build-sbf --manifest-path \u003croot\u003e/pinocchio-vault/Cargo.toml -- --locked",
+                       "elapsedMs":  1901
+                   },
+                   {
+                       "framework":  "quasar",
+                       "manifest":  "quasar-vault-current/Cargo.toml",
+                       "command":  "cargo build-sbf --manifest-path \u003croot\u003e/quasar-vault-current/Cargo.toml -- --locked",
+                       "elapsedMs":  35017
+                   },
+                   {
+                       "framework":  "anchor-v2",
+                       "manifest":  "anchor-v2-vault/Cargo.toml",
+                       "command":  "cargo build-sbf --manifest-path \u003croot\u003e/anchor-v2-vault/Cargo.toml -- --locked",
+                       "elapsedMs":  67622
+                   },
+                   {
+                       "framework":  "star-frame",
+                       "manifest":  "star-frame-vault/Cargo.toml",
+                       "command":  "cargo build-sbf --manifest-path \u003croot\u003e/star-frame-vault/Cargo.toml -- --locked",
+                       "elapsedMs":  74124
+                   }
+               ],
+    "artifacts":  [
+                      {
+                          "framework":  "hopper",
+                          "fileName":  "hopper_parity_vault.so",
+                          "bytes":  9032,
+                          "sha256":  "0ba0c07016cbc6043f452376ecd0ddfa9344b167391b5bacc3ff47a8063f78fd",
+                          "modifiedAt":  "2026-08-16T12:50:35.3773554Z",
+                          "builtAfterRunMarker":  true
+                      },
+                      {
+                          "framework":  "pinocchio",
+                          "fileName":  "pinocchio_vault.so",
+                          "bytes":  7512,
+                          "sha256":  "dba8d4038855dd202c49287a61e84b1af9b632253c96f5b83bb3b363ec68ffdf",
+                          "modifiedAt":  "2026-08-16T12:50:37.3131597Z",
+                          "builtAfterRunMarker":  true
+                      },
+                      {
+                          "framework":  "quasar",
+                          "fileName":  "quasar_vault_current.so",
+                          "bytes":  5784,
+                          "sha256":  "af76a07bca9a1400d8e456571428d29bb72c01c06c3acfd0f7a358d9161dec51",
+                          "modifiedAt":  "2026-08-16T12:51:12.3332715Z",
+                          "builtAfterRunMarker":  true
+                      },
+                      {
+                          "framework":  "anchor-v2",
+                          "fileName":  "anchor_v2_vault.so",
+                          "bytes":  6432,
+                          "sha256":  "d88664be8e06078bbd9e7f07b72d406940d747492dac8790c4abf94eb76bf6aa",
+                          "modifiedAt":  "2026-08-16T12:52:19.9493414Z",
+                          "builtAfterRunMarker":  true
+                      },
+                      {
+                          "framework":  "star-frame",
+                          "fileName":  "star_frame_vault.so",
+                          "bytes":  83216,
+                          "sha256":  "83c3727fa61f02094fbc931ac20257a733ad0ff5c04fdc5c74d34dfe9db1c819",
+                          "modifiedAt":  "2026-08-16T12:53:34.0798823Z",
+                          "builtAfterRunMarker":  true
+                      }
+                  ]
+}

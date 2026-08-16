@@ -1,0 +1,176 @@
+﻿{
+    "schema":  "hopper.framework-matrix-evidence.v2",
+    "publishable":  true,
+    "files":  [
+                  {
+                      "file":  "records/vault-framework-comparison.json",
+                      "bytes":  6620,
+                      "sha256":  "a79cf75ce8cdfd6fe7ae12b70b03a9242e11fa59b5029bd02318c770d6acbabe"
+                  },
+                  {
+                      "file":  "records/vault-framework-comparison.csv",
+                      "bytes":  1508,
+                      "sha256":  "44bee32e3d009dbcb494f1f22a653382597adcaf9a65dd47fca6c776a3830eb5"
+                  },
+                  {
+                      "file":  "records/build-provenance.json",
+                      "bytes":  11809,
+                      "sha256":  "79348c2b4e5faded9d97445e1706ede6277e274022932df35ba87815cf8b8a4b"
+                  },
+                  {
+                      "file":  "records/matrix-build.started",
+                      "bytes":  759,
+                      "sha256":  "ed1f6dd923cda719d981055f521473dfe638af6a39a4a7fb9d400c8e83faa4e8"
+                  },
+                  {
+                      "file":  "records/framework-vault-bench.cargo-tree.txt",
+                      "bytes":  20764,
+                      "sha256":  "391da3b31bb899d6cdfcd9c8070279f95e5de7cdd0b1f6e8517f99308ed035d6"
+                  },
+                  {
+                      "file":  "sources/hopper/Cargo.toml",
+                      "bytes":  13829,
+                      "sha256":  "5b1e5a4ca4195b327f05aa4801a9f485ccd174124bd225d0bbbc495abf849637"
+                  },
+                  {
+                      "file":  "sources/hopper/Cargo.lock",
+                      "bytes":  205985,
+                      "sha256":  "03fb411a65fa98b89008a0f6d70fa91ea2fa6535d90fa8748012fd58c1603d21"
+                  },
+                  {
+                      "file":  "sources/hopper/examples/hopper-parity-vault/Cargo.toml",
+                      "bytes":  890,
+                      "sha256":  "3da5003a61c1751ef2a7999014d36e9e7bde2918614db90169c374b2e6bb5a4e"
+                  },
+                  {
+                      "file":  "sources/hopper/examples/hopper-parity-vault/src/lib.rs",
+                      "bytes":  5345,
+                      "sha256":  "024ece17ef40090c53edf890df4a69c98412fca2178ef41a66cc4c6716438a39"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/Cargo.toml",
+                      "bytes":  960,
+                      "sha256":  "ae0efb8017f18323e388b000ca336421369663e67542578cb1e6da503c36e3d7"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/Cargo.lock",
+                      "bytes":  107055,
+                      "sha256":  "c12407a71a183ea27a4566d3514a5f92199328318327cee346b2468be373b667"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/rust-toolchain.toml",
+                      "bytes":  69,
+                      "sha256":  "4b41078448c5826796beadd2f3ec35b37d4ffe057b4b55b805620118d9376c13"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/METHODOLOGY.md",
+                      "bytes":  10402,
+                      "sha256":  "08cb7827f535d78c3a036567ad23b92ea7c99f123f1430b3a9f16f45b5340693"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/competitors.lock",
+                      "bytes":  1246,
+                      "sha256":  "0f85c680a08ee5d5a3cc71a0f4be0e4f68ecd10ef9892b87f32f8f56ea675024"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/run-current-matrix.ps1",
+                      "bytes":  34749,
+                      "sha256":  "4e41822bce57ea2d38f7ce3b23fcb7a13b851534286fe5310d6b1a9b8cdcbe45"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/.github/workflows/current-framework-matrix.yml",
+                      "bytes":  2612,
+                      "sha256":  "d441274d51d38bde7820a50fd05a1790849ff4167b460ae5427d0635171558f0"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/framework-vault-bench/Cargo.toml",
+                      "bytes":  720,
+                      "sha256":  "af93095af3a6aed073f31ae2e15cd8a418be7d9dd5dbe432908213deefdabc7d"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/framework-vault-bench/src/main.rs",
+                      "bytes":  48604,
+                      "sha256":  "940c8333fbdbd9cb03cb301dcd74814e6809cc605d3d57e6eeeafa1545ad1255"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/pinocchio-vault/Cargo.toml",
+                      "bytes":  551,
+                      "sha256":  "68ad2cc06779ef4537e8f2cfc0ee2cd3844c88ba4f912fe635ac48be963517a1"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/pinocchio-vault/src/lib.rs",
+                      "bytes":  9472,
+                      "sha256":  "13e6e5e07b7fa21e474f3fe670468cd9fccb46bdebeab1ad6ea75c85bf15f03e"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/quasar-vault-current/Cargo.toml",
+                      "bytes":  1008,
+                      "sha256":  "79ce33e5131564da8a95f027e447854f72e5cf6be1ad8d934d7fbb0c6d83ee79"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/quasar-vault-current/Cargo.lock",
+                      "bytes":  13814,
+                      "sha256":  "2e720ce1a00082b8cf8c2c9223d1f763362988218d65a21a110afabffdf331b0"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/quasar-vault-current/src/lib.rs",
+                      "bytes":  1906,
+                      "sha256":  "08feb060bcddc4c8875e0221e6da247a7098299b35a9398d2aac868da92fbfdc"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/anchor-v2-vault/Cargo.toml",
+                      "bytes":  1139,
+                      "sha256":  "be7272bc5279f356b19d0f177a8f7e134f3ade3ff5b19191110dfc7960acecc2"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/anchor-v2-vault/Cargo.lock",
+                      "bytes":  28684,
+                      "sha256":  "8c2d66019c0c05a7b6b003c941079b45a593e32bd01414914eb0e757b20432e7"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/anchor-v2-vault/src/lib.rs",
+                      "bytes":  1619,
+                      "sha256":  "db7c984c584582e6d0bafd874f863c3a11a2e5c59b631f1b3aca25b64c452944"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/star-frame-vault/Cargo.toml",
+                      "bytes":  759,
+                      "sha256":  "a46f37561277ca24454190e7fb957783fbe3bbe4887beca03950c2c7a2323f80"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/star-frame-vault/Cargo.lock",
+                      "bytes":  31158,
+                      "sha256":  "7682391e136cc16a4a1882e1ba193b7ef69441575e26bb9c4ebff25b26bb88f9"
+                  },
+                  {
+                      "file":  "sources/hopper-bench/star-frame-vault/src/lib.rs",
+                      "bytes":  2354,
+                      "sha256":  "bc6ee1df46f112474fa2d5f86517b9bb44b285d3f0efeaa74eb5148a3453cbb6"
+                  },
+                  {
+                      "file":  "artifacts/hopper/hopper_parity_vault.so",
+                      "bytes":  9032,
+                      "sha256":  "0ba0c07016cbc6043f452376ecd0ddfa9344b167391b5bacc3ff47a8063f78fd"
+                  },
+                  {
+                      "file":  "artifacts/pinocchio/pinocchio_vault.so",
+                      "bytes":  7512,
+                      "sha256":  "dba8d4038855dd202c49287a61e84b1af9b632253c96f5b83bb3b363ec68ffdf"
+                  },
+                  {
+                      "file":  "artifacts/quasar/quasar_vault_current.so",
+                      "bytes":  5784,
+                      "sha256":  "af76a07bca9a1400d8e456571428d29bb72c01c06c3acfd0f7a358d9161dec51"
+                  },
+                  {
+                      "file":  "artifacts/anchor-v2/anchor_v2_vault.so",
+                      "bytes":  6432,
+                      "sha256":  "d88664be8e06078bbd9e7f07b72d406940d747492dac8790c4abf94eb76bf6aa"
+                  },
+                  {
+                      "file":  "artifacts/star-frame/star_frame_vault.so",
+                      "bytes":  83216,
+                      "sha256":  "83c3727fa61f02094fbc931ac20257a733ad0ff5c04fdc5c74d34dfe9db1c819"
+                  }
+              ]
+}

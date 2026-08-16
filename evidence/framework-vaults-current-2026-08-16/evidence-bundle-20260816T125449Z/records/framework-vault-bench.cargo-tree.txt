@@ -1,0 +1,861 @@
+﻿framework-vault-bench v0.1.0 (D:\tmp\hopper-bench-clean-af5bc95\framework-vault-bench)
+five8_const v0.1.4
+five8_core v0.1.2
+mollusk-svm v0.15.0
+bincode v1.3.3
+serde v1.0.228
+serde_core v1.0.228
+serde_derive v1.0.228 (proc-macro)
+proc-macro2 v1.0.106
+unicode-ident v1.0.24
+quote v1.0.45
+proc-macro2 v1.0.106 (*)
+syn v2.0.117
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+unicode-ident v1.0.24
+mollusk-svm-error v0.15.0
+solana-pubkey v4.2.1
+solana-address v2.6.1
+curve25519-dalek v4.1.3
+cfg-if v1.0.4
+cpufeatures v0.2.17
+curve25519-dalek-derive v0.1.1 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+digest v0.10.7
+block-buffer v0.10.4
+generic-array v0.14.7
+typenum v1.20.0
+zeroize v1.8.2
+zeroize_derive v1.4.3 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+version_check v0.9.5
+const-oid v0.9.6
+crypto-common v0.1.7
+generic-array v0.14.7 (*)
+typenum v1.20.0
+subtle v2.6.1
+rand_core v0.6.4
+getrandom v0.2.17
+cfg-if v1.0.4
+serde v1.0.228 (*)
+subtle v2.6.1
+zeroize v1.8.2 (*)
+rustc_version v0.4.1
+semver v1.0.28
+five8 v1.0.0
+five8_core v1.0.0
+five8_const v1.0.0
+five8_core v1.0.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+sha2-const-stable v0.1.0
+solana-atomic-u64 v3.0.1
+solana-program-error v3.0.1
+solana-sanitize v3.0.1
+solana-sha256-hasher v3.1.0
+sha2 v0.10.9
+cfg-if v1.0.4
+cpufeatures v0.2.17
+digest v0.10.7 (*)
+solana-hash v4.5.0
+bytemuck v1.25.0
+bytemuck_derive v1.10.2 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+bytemuck_derive v1.10.2 (proc-macro) (*)
+five8 v1.0.0 (*)
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-sanitize v3.0.1
+wincode v0.5.5
+pastey v0.2.2 (proc-macro)
+thiserror v2.0.18
+thiserror-impl v2.0.18 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+wincode-derive v0.4.6 (proc-macro)
+darling v0.23.0
+darling_core v0.23.0
+ident_case v1.0.1
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+strsim v0.11.1
+syn v2.0.117 (*)
+darling_macro v0.23.0 (proc-macro)
+darling_core v0.23.0 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+wincode v0.5.5 (*)
+thiserror v2.0.18 (*)
+mollusk-svm-result v0.15.0
+solana-account v4.3.1
+bincode v1.3.3 (*)
+qualifier_attr v0.2.2 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+serde v1.0.228 (*)
+serde_bytes v0.11.19
+serde_core v1.0.228
+serde_derive v1.0.228 (proc-macro) (*)
+solana-account-info v3.1.1
+solana-address v2.6.1 (*)
+solana-program-error v3.0.1
+solana-program-memory v3.1.0
+solana-clock v3.1.1
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0
+solana-address v2.6.1 (*)
+solana-program-error v3.0.1
+solana-sdk-ids v3.1.0
+solana-address v2.6.1 (*)
+solana-sdk-macro v3.0.1 (proc-macro)
+bs58 v0.5.1
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+solana-sysvar-id v3.1.0
+solana-address v2.6.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-instruction-error v2.4.0
+num-traits v0.2.19
+autocfg v1.5.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-program-error v3.0.1
+solana-pubkey v4.2.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sysvar v4.1.0
+base64 v0.22.1
+bincode v1.3.3 (*)
+lazy_static v1.5.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-account-info v3.1.1 (*)
+solana-clock v3.1.1 (*)
+solana-epoch-rewards v3.1.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-hash v4.5.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sdk-macro v3.0.1 (proc-macro) (*)
+solana-sysvar-id v3.1.0 (*)
+solana-epoch-schedule v3.2.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-program-error v3.0.1
+solana-sdk-ids v3.1.0 (*)
+solana-sdk-macro v3.0.1 (proc-macro) (*)
+solana-sysvar-id v3.1.0 (*)
+solana-fee-calculator v3.2.2
+log v0.4.33
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+wincode v0.5.5 (*)
+solana-get-sysvar v1.0.0 (*)
+solana-hash v4.5.0 (*)
+solana-instruction v3.4.0
+bincode v1.3.3 (*)
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-instruction-error v2.4.0 (*)
+solana-pubkey v4.2.1 (*)
+wincode v0.5.5 (*)
+solana-last-restart-slot v3.1.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sdk-macro v3.0.1 (proc-macro) (*)
+solana-sysvar-id v3.1.0 (*)
+solana-program-entrypoint v3.1.1
+solana-account-info v3.1.1 (*)
+solana-define-syscall v4.0.1
+solana-program-error v3.0.1
+solana-pubkey v4.2.1 (*)
+solana-program-error v3.0.1
+solana-program-memory v3.1.0
+solana-pubkey v4.2.1 (*)
+solana-rent v4.3.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sdk-macro v3.0.1 (proc-macro) (*)
+solana-sysvar-id v3.1.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sdk-macro v3.0.1 (proc-macro) (*)
+solana-slot-hashes v3.1.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-hash v4.5.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+wincode v0.5.5 (*)
+solana-slot-history v3.2.0
+bv v0.11.1
+serde v1.0.228 (*)
+feature-probe v0.1.1
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-get-sysvar v1.0.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-stake-history v1.0.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-clock v3.1.1 (*)
+solana-get-sysvar v1.0.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-instruction v3.4.0 (*)
+solana-program-error v3.0.1
+solana-pubkey v4.2.1 (*)
+solana-rent v4.3.0 (*)
+solana-transaction-error v3.3.2
+solana-instruction-error v2.4.0 (*)
+solana-sanitize v3.0.1
+solana-account v4.3.1 (*)
+solana-bpf-loader-program v4.2.1
+bincode v1.3.3 (*)
+qualifier_attr v0.2.2 (proc-macro) (*)
+solana-account v4.3.1 (*)
+solana-bincode v3.1.0
+bincode v1.3.3 (*)
+serde_core v1.0.228
+solana-instruction-error v2.4.0 (*)
+solana-clock v3.1.1 (*)
+solana-instruction v3.4.0 (*)
+solana-loader-v3-interface v7.0.0
+serde v1.0.228 (*)
+serde_bytes v0.11.19 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-instruction v3.4.0 (*)
+solana-pubkey v4.2.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-packet v4.2.0
+bitflags v2.11.1
+solana-pubkey v4.2.1 (*)
+solana-program-runtime v4.2.1
+base64 v0.22.1
+bincode v1.3.3 (*)
+cfg-if v1.0.4
+itertools v0.14.0
+either v1.15.0
+log v0.4.33
+percentage v0.1.0
+num v0.2.1
+num-bigint v0.2.6
+num-integer v0.1.46
+num-traits v0.2.19 (*)
+num-traits v0.2.19 (*)
+autocfg v1.5.0
+num-complex v0.2.4
+num-traits v0.2.19 (*)
+autocfg v1.5.0
+num-integer v0.1.46 (*)
+num-iter v0.1.45
+num-integer v0.1.46 (*)
+num-traits v0.2.19 (*)
+autocfg v1.5.0
+num-rational v0.2.4
+num-bigint v0.2.6 (*)
+num-integer v0.1.46 (*)
+num-traits v0.2.19 (*)
+autocfg v1.5.0
+num-traits v0.2.19 (*)
+rand v0.9.5
+rand_chacha v0.9.0
+ppv-lite86 v0.2.21
+zerocopy v0.8.48
+rand_core v0.9.5
+getrandom v0.3.4
+cfg-if v1.0.4
+rand_core v0.9.5 (*)
+serde v1.0.228 (*)
+solana-account v4.3.1 (*)
+solana-account-info v3.1.1 (*)
+solana-clock v3.1.1 (*)
+solana-epoch-rewards v3.1.0 (*)
+solana-epoch-schedule v3.2.0 (*)
+solana-fee-structure v3.0.0
+solana-hash v4.5.0 (*)
+solana-instruction v3.4.0 (*)
+solana-last-restart-slot v3.1.0 (*)
+solana-loader-v3-interface v7.0.0 (*)
+solana-program-entrypoint v3.1.1 (*)
+solana-pubkey v4.2.1 (*)
+solana-rent v4.3.0 (*)
+solana-sbpf v0.21.1
+byteorder v1.5.0
+combine v3.8.1
+ascii v0.9.3
+byteorder v1.5.0
+either v1.15.0
+memchr v2.8.0
+unreachable v1.0.0
+void v1.0.2
+hash32 v0.3.1
+byteorder v1.5.0
+log v0.4.33
+rand v0.8.6
+rand_chacha v0.3.1
+ppv-lite86 v0.2.21 (*)
+rand_core v0.6.4 (*)
+rand_core v0.6.4 (*)
+rustc-demangle v0.1.27
+thiserror v2.0.18 (*)
+winapi v0.3.9
+solana-sdk-ids v3.1.0 (*)
+solana-slot-hashes v3.1.0 (*)
+solana-stable-layout v3.0.1
+solana-instruction v3.4.0 (*)
+solana-pubkey v4.2.1 (*)
+solana-stake-interface v4.3.0
+num-traits v0.2.19 (*)
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-clock v3.1.1 (*)
+solana-cpi v3.1.0
+solana-account-info v3.1.1 (*)
+solana-instruction v3.4.0 (*)
+solana-program-error v3.0.1
+solana-pubkey v4.2.1 (*)
+solana-instruction v3.4.0 (*)
+solana-program-error v3.0.1
+solana-pubkey v4.2.1 (*)
+solana-system-interface v3.2.0
+num-traits v0.2.19 (*)
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-address v2.6.1 (*)
+solana-instruction v3.4.0 (*)
+solana-msg v3.1.0
+solana-program-error v3.0.1
+wincode v0.5.5 (*)
+solana-sysvar v4.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-svm-callback v4.2.1
+solana-account v4.3.1 (*)
+solana-clock v3.1.1 (*)
+solana-precompile-error v3.0.0
+num-traits v0.2.19 (*)
+solana-pubkey v4.2.1 (*)
+solana-svm-feature-set v4.2.1
+solana-svm-log-collector v4.2.1
+log v0.4.33
+solana-svm-measure v4.2.1
+solana-svm-timings v4.2.1
+eager v0.1.0
+enum-iterator v2.3.0
+enum-iterator-derive v1.5.0 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+solana-pubkey v4.2.1 (*)
+solana-svm-transaction v4.2.0
+solana-hash v4.5.0 (*)
+solana-message v4.4.0
+solana-address v2.6.1 (*)
+solana-hash v4.5.0 (*)
+solana-instruction v3.4.0 (*)
+solana-sanitize v3.0.1
+solana-sdk-ids v3.1.0 (*)
+solana-transaction-error v3.3.2 (*)
+solana-pubkey v4.2.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-signature v3.5.2
+five8 v1.0.0 (*)
+solana-sanitize v3.0.1
+solana-transaction v4.1.5
+solana-address v2.6.1 (*)
+solana-hash v4.5.0 (*)
+solana-instruction v3.4.0 (*)
+solana-instruction-error v2.4.0 (*)
+solana-message v4.4.0 (*)
+solana-sanitize v3.0.1
+solana-sdk-ids v3.1.0 (*)
+solana-signature v3.5.2 (*)
+solana-transaction-error v3.3.2 (*)
+solana-svm-type-overrides v4.2.1
+rand v0.9.5 (*)
+solana-system-interface v3.2.0 (*)
+solana-sysvar v4.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-transaction-context v4.2.1
+bincode v1.3.3 (*)
+qualifier_attr v0.2.2 (proc-macro) (*)
+serde v1.0.228 (*)
+solana-account v4.3.1 (*)
+solana-instruction v3.4.0 (*)
+solana-instructions-sysvar v4.0.0
+bitflags v2.11.1
+solana-account-info v3.1.1 (*)
+solana-instruction v3.4.0 (*)
+solana-instruction-error v2.4.0 (*)
+solana-program-error v3.0.1
+solana-sanitize v3.0.1
+solana-sdk-ids v3.1.0 (*)
+solana-serialize-utils v3.1.2
+solana-instruction-error v2.4.0 (*)
+solana-pubkey v4.2.1 (*)
+solana-sanitize v3.0.1
+solana-sysvar-id v3.1.0 (*)
+solana-pubkey v4.2.1 (*)
+solana-rent v4.3.0 (*)
+solana-sbpf v0.21.1 (*)
+solana-sdk-ids v3.1.0 (*)
+thiserror v2.0.18 (*)
+wincode v0.5.5 (*)
+solana-pubkey v4.2.1 (*)
+solana-sbpf v0.21.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-svm-feature-set v4.2.1
+solana-svm-log-collector v4.2.1 (*)
+solana-svm-measure v4.2.1
+solana-svm-type-overrides v4.2.1 (*)
+solana-syscalls v4.2.1
+bincode v1.3.3 (*)
+libsecp256k1 v0.7.2
+arrayref v0.3.9
+base64 v0.22.1
+digest v0.9.0
+generic-array v0.14.7 (*)
+libsecp256k1-core v0.3.0
+crunchy v0.2.4
+digest v0.9.0 (*)
+subtle v2.6.1
+rand v0.8.6 (*)
+serde v1.0.228 (*)
+sha2 v0.9.9
+block-buffer v0.9.0
+generic-array v0.14.7 (*)
+cfg-if v1.0.4
+cpufeatures v0.2.17
+digest v0.9.0 (*)
+opaque-debug v0.3.1
+libsecp256k1-gen-ecmult v0.3.0
+libsecp256k1-core v0.3.0
+crunchy v0.2.4
+digest v0.9.0
+generic-array v0.14.7
+typenum v1.20.0
+version_check v0.9.5
+subtle v2.6.1
+libsecp256k1-gen-genmult v0.3.0
+libsecp256k1-core v0.3.0 (*)
+num-traits v0.2.19 (*)
+solana-account v4.3.1 (*)
+solana-account-info v3.1.1 (*)
+solana-blake3-hasher v3.1.0
+blake3 v1.8.5
+arrayref v0.3.9
+arrayvec v0.7.6
+cfg-if v1.0.4
+constant_time_eq v0.4.2
+cpufeatures v0.3.0
+cc v1.2.62
+find-msvc-tools v0.1.9
+shlex v1.3.0
+solana-hash v4.5.0 (*)
+solana-bls12-381-syscall v0.1.1
+blst v0.3.17
+threadpool v1.8.1
+num_cpus v1.17.0
+zeroize v1.8.2 (*)
+cc v1.2.62 (*)
+glob v0.3.4
+blstrs v0.7.1
+blst v0.3.17 (*)
+byte-slice-cast v1.2.3
+ff v0.13.1
+bitvec v1.1.1
+funty v2.0.0
+radium v0.7.0
+tap v1.0.1
+wyz v0.5.1
+tap v1.0.1
+rand_core v0.6.4 (*)
+subtle v2.6.1
+group v0.13.0
+ff v0.13.1 (*)
+rand v0.8.6 (*)
+rand_core v0.6.4 (*)
+rand_xorshift v0.3.0
+rand_core v0.6.4 (*)
+subtle v2.6.1
+pairing v0.23.0
+group v0.13.0 (*)
+rand_core v0.6.4 (*)
+serde v1.0.228 (*)
+subtle v2.6.1
+bytemuck v1.25.0 (*)
+bytemuck_derive v1.10.2 (proc-macro) (*)
+pairing v0.23.0 (*)
+solana-bn254 v3.2.1
+ark-bn254 v0.5.0
+ark-ec v0.5.0
+ahash v0.8.12
+cfg-if v1.0.4
+once_cell v1.21.4
+zerocopy v0.8.48
+version_check v0.9.5
+ark-ff v0.5.0
+ark-ff-asm v0.5.0 (proc-macro)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+ark-ff-macros v0.5.0 (proc-macro)
+num-bigint v0.4.6
+num-integer v0.1.46
+num-traits v0.2.19
+autocfg v1.5.0
+num-traits v0.2.19 (*)
+num-traits v0.2.19 (*)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+ark-serialize v0.5.0
+ark-serialize-derive v0.5.0 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+ark-std v0.5.0
+num-traits v0.2.19 (*)
+rand v0.8.6 (*)
+arrayvec v0.7.6
+digest v0.10.7 (*)
+num-bigint v0.4.6
+num-integer v0.1.46 (*)
+num-traits v0.2.19 (*)
+ark-std v0.5.0 (*)
+arrayvec v0.7.6
+digest v0.10.7 (*)
+educe v0.6.0 (proc-macro)
+enum-ordinalize v4.3.2
+enum-ordinalize-derive v4.3.2 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+itertools v0.13.0
+either v1.15.0
+num-bigint v0.4.6 (*)
+num-traits v0.2.19 (*)
+paste v1.0.15 (proc-macro)
+zeroize v1.8.2 (*)
+ark-poly v0.5.0
+ahash v0.8.12 (*)
+ark-ff v0.5.0 (*)
+ark-serialize v0.5.0 (*)
+ark-std v0.5.0 (*)
+educe v0.6.0 (proc-macro) (*)
+hashbrown v0.15.5
+allocator-api2 v0.2.21
+ark-serialize v0.5.0 (*)
+ark-std v0.5.0 (*)
+educe v0.6.0 (proc-macro) (*)
+hashbrown v0.15.5 (*)
+itertools v0.13.0 (*)
+num-bigint v0.4.6 (*)
+num-integer v0.1.46 (*)
+num-traits v0.2.19 (*)
+zeroize v1.8.2 (*)
+ark-ff v0.5.0 (*)
+ark-std v0.5.0 (*)
+ark-ec v0.5.0 (*)
+ark-ff v0.5.0 (*)
+ark-serialize v0.5.0 (*)
+bytemuck v1.25.0 (*)
+thiserror v2.0.18 (*)
+solana-clock v3.1.1 (*)
+solana-cpi v3.1.0 (*)
+solana-curve25519 v4.0.1
+bytemuck v1.25.0 (*)
+bytemuck_derive v1.10.2 (proc-macro) (*)
+curve25519-dalek v4.1.3 (*)
+subtle v2.6.1
+thiserror v2.0.18 (*)
+solana-hash v4.5.0 (*)
+solana-hash-512 v1.1.0
+solana-instruction v3.4.0 (*)
+solana-keccak-hasher v3.1.0
+sha3 v0.10.9
+digest v0.10.7 (*)
+keccak v0.1.6
+solana-hash v4.5.0 (*)
+solana-poseidon v4.0.0
+ark-bn254 v0.4.0
+ark-ec v0.4.2
+ark-ff v0.4.2
+ark-ff-asm v0.4.2 (proc-macro)
+quote v1.0.45 (*)
+syn v1.0.109
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+unicode-ident v1.0.24
+ark-ff-macros v0.4.2 (proc-macro)
+num-bigint v0.4.6 (*)
+num-traits v0.2.19 (*)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v1.0.109 (*)
+ark-serialize v0.4.2
+ark-serialize-derive v0.4.2 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v1.0.109 (*)
+ark-std v0.4.0
+num-traits v0.2.19 (*)
+rand v0.8.6 (*)
+digest v0.10.7 (*)
+num-bigint v0.4.6 (*)
+ark-std v0.4.0 (*)
+derivative v2.2.0 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v1.0.109 (*)
+digest v0.10.7 (*)
+itertools v0.10.5
+either v1.15.0
+num-bigint v0.4.6 (*)
+num-traits v0.2.19 (*)
+paste v1.0.15 (proc-macro)
+zeroize v1.8.2 (*)
+rustc_version v0.4.1 (*)
+ark-poly v0.4.2
+ark-ff v0.4.2 (*)
+ark-serialize v0.4.2 (*)
+ark-std v0.4.0 (*)
+derivative v2.2.0 (proc-macro) (*)
+hashbrown v0.13.2
+ahash v0.8.12 (*)
+ark-serialize v0.4.2 (*)
+ark-std v0.4.0 (*)
+derivative v2.2.0 (proc-macro) (*)
+hashbrown v0.13.2 (*)
+itertools v0.10.5 (*)
+num-traits v0.2.19 (*)
+zeroize v1.8.2 (*)
+ark-ff v0.4.2 (*)
+ark-std v0.4.0 (*)
+ark-bn254 v0.5.0 (*)
+light-poseidon v0.2.0
+ark-bn254 v0.4.0 (*)
+ark-ff v0.4.2 (*)
+num-bigint v0.4.6 (*)
+thiserror v1.0.69
+thiserror-impl v1.0.69 (proc-macro)
+proc-macro2 v1.0.106 (*)
+quote v1.0.45 (*)
+syn v2.0.117 (*)
+light-poseidon v0.4.0
+ark-bn254 v0.5.0 (*)
+ark-ff v0.5.0 (*)
+num-bigint v0.4.6 (*)
+thiserror v1.0.69 (*)
+thiserror v2.0.18 (*)
+solana-program-entrypoint v3.1.1 (*)
+solana-program-runtime v4.2.1 (*)
+solana-pubkey v4.2.1 (*)
+solana-sbpf v0.21.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-secp256k1-recover v3.1.1
+k256 v0.13.4
+cfg-if v1.0.4
+ecdsa v0.16.9
+der v0.7.10
+const-oid v0.9.6
+zeroize v1.8.2 (*)
+digest v0.10.7 (*)
+elliptic-curve v0.13.8
+base16ct v0.2.0
+crypto-bigint v0.5.5
+generic-array v0.14.7 (*)
+rand_core v0.6.4 (*)
+subtle v2.6.1
+zeroize v1.8.2 (*)
+digest v0.10.7 (*)
+ff v0.13.1 (*)
+generic-array v0.14.7 (*)
+group v0.13.0 (*)
+pkcs8 v0.10.2
+der v0.7.10 (*)
+spki v0.7.3
+der v0.7.10 (*)
+rand_core v0.6.4 (*)
+sec1 v0.7.3
+base16ct v0.2.0
+der v0.7.10 (*)
+generic-array v0.14.7 (*)
+subtle v2.6.1
+zeroize v1.8.2 (*)
+subtle v2.6.1
+zeroize v1.8.2 (*)
+rfc6979 v0.4.0
+hmac v0.12.1
+digest v0.10.7 (*)
+subtle v2.6.1
+signature v2.2.0
+digest v0.10.7 (*)
+rand_core v0.6.4 (*)
+spki v0.7.3 (*)
+elliptic-curve v0.13.8 (*)
+once_cell v1.21.4
+sha2 v0.10.9 (*)
+signature v2.2.0 (*)
+thiserror v2.0.18 (*)
+solana-sha256-hasher v3.1.0 (*)
+solana-sha512-hasher v1.0.1
+sha2 v0.10.9 (*)
+solana-hash-512 v1.1.0
+solana-stable-layout v3.0.1 (*)
+solana-stake-interface v4.3.0 (*)
+solana-svm-feature-set v4.2.1
+solana-svm-log-collector v4.2.1 (*)
+solana-svm-type-overrides v4.2.1 (*)
+solana-sysvar v4.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-transaction-context v4.2.1 (*)
+thiserror v2.0.18 (*)
+wincode v0.5.5 (*)
+solana-system-interface v3.2.0 (*)
+solana-transaction-context v4.2.1 (*)
+solana-clock v3.1.1 (*)
+solana-compute-budget v4.2.1
+solana-fee-structure v3.0.0
+solana-program-runtime v4.2.1 (*)
+solana-epoch-rewards v3.1.0 (*)
+solana-epoch-schedule v3.2.0 (*)
+solana-hash v4.5.0 (*)
+solana-instruction v3.4.0 (*)
+solana-instruction-error v2.4.0 (*)
+solana-instructions-sysvar v3.0.0
+bitflags v2.11.1
+solana-account-info v3.1.1 (*)
+solana-instruction v3.4.0 (*)
+solana-instruction-error v2.4.0 (*)
+solana-program-error v3.0.1
+solana-pubkey v3.0.0
+solana-address v1.1.0
+solana-address v2.6.1 (*)
+solana-sanitize v3.0.1
+solana-sdk-ids v3.1.0 (*)
+solana-serialize-utils v3.1.2 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-loader-v3-interface v7.0.0 (*)
+solana-logger v3.0.0
+env_logger v0.11.10
+anstream v1.0.0
+anstyle v1.0.14
+anstyle-parse v1.0.0
+utf8parse v0.2.2
+anstyle-query v1.1.5
+windows-sys v0.61.2
+windows-link v0.2.1
+anstyle-wincon v3.0.11
+anstyle v1.0.14
+once_cell_polyfill v1.70.2
+windows-sys v0.61.2 (*)
+colorchoice v1.0.5
+is_terminal_polyfill v1.70.2
+utf8parse v0.2.2
+anstyle v1.0.14
+env_filter v1.0.1
+log v0.4.33
+regex v1.12.3
+aho-corasick v1.1.4
+memchr v2.8.0
+memchr v2.8.0
+regex-automata v0.4.14
+aho-corasick v1.1.4 (*)
+memchr v2.8.0
+regex-syntax v0.8.10
+regex-syntax v0.8.10
+jiff v0.2.24
+log v0.4.33
+lazy_static v1.5.0
+libc v0.2.186
+log v0.4.33
+signal-hook v0.3.18
+libc v0.2.186
+signal-hook-registry v1.4.8
+errno v0.3.14
+windows-sys v0.61.2 (*)
+libc v0.2.186
+solana-message v4.4.0 (*)
+solana-precompile-error v3.0.0 (*)
+solana-program-error v3.0.1
+solana-program-runtime v4.2.1 (*)
+solana-pubkey v4.2.1 (*)
+solana-rent v4.3.0 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-slot-hashes v3.1.0 (*)
+solana-stake-history v1.0.0 (*)
+solana-svm-callback v4.2.1 (*)
+solana-svm-feature-set v4.2.1
+solana-svm-log-collector v4.2.1 (*)
+solana-svm-timings v4.2.1 (*)
+solana-syscalls v4.2.1 (*)
+solana-system-program v4.2.1
+bincode v1.3.3 (*)
+log v0.4.33
+solana-account v4.3.1 (*)
+solana-bincode v3.1.0 (*)
+solana-fee-calculator v3.2.2 (*)
+solana-instruction v3.4.0 (*)
+solana-nonce v3.2.0
+serde v1.0.228 (*)
+serde_derive v1.0.228 (proc-macro) (*)
+solana-fee-calculator v3.2.2 (*)
+solana-hash v4.5.0 (*)
+solana-pubkey v4.2.1 (*)
+solana-sha256-hasher v3.1.0 (*)
+wincode v0.5.5 (*)
+solana-nonce-account v4.1.1
+solana-account v4.3.1 (*)
+solana-hash v4.5.0 (*)
+solana-nonce v3.2.0 (*)
+solana-sdk-ids v3.1.0 (*)
+wincode v0.5.5 (*)
+solana-packet v4.2.0 (*)
+solana-program-runtime v4.2.1 (*)
+solana-pubkey v4.2.1 (*)
+solana-sdk-ids v3.1.0 (*)
+solana-svm-log-collector v4.2.1 (*)
+solana-system-interface v3.2.0 (*)
+solana-sysvar v4.1.0 (*)
+solana-transaction-context v4.2.1 (*)
+solana-sysvar v4.1.0 (*)
+solana-sysvar-id v3.1.0 (*)
+solana-transaction-context v4.2.1 (*)
+solana-transaction-error v3.3.2 (*)
+serde v1.0.228 (*)
+serde_json v1.0.149
+itoa v1.0.18
+memchr v2.8.0
+serde_core v1.0.228
+zmij v1.0.21
+sha2 v0.10.9 (*)
+solana-account v4.3.1 (*)
+solana-address v2.6.1 (*)
+solana-instruction v3.4.0 (*)
+solana-pubkey v4.2.1 (*)
