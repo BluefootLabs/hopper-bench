@@ -1,15 +1,15 @@
 //! # Pinocchio Parity Vault
 //!
 //! Idiomatic Anza Pinocchio implementation of the cross-framework parity
-//! contract defined in [`bench/METHODOLOGY.md`](../../bench/METHODOLOGY.md).
+//! contract defined in [`METHODOLOGY.md`](../../METHODOLOGY.md).
 //!
 //! This is the **raw-substrate baseline** for the framework-vault
 //! benchmark. It uses only `pinocchio` and `pinocchio-system` directly,
-//! with no higher-level framework on top. The four instructions
-//! (`deposit`, `withdraw`, `authorize`, `counter_access`) have identical
-//! semantics to the Hopper, Quasar, and (when present) Anchor parity
-//! vaults, so the CU deltas reported by the bench harness reflect
-//! framework overhead, not behaviour divergence.
+//! with no higher-level framework on top. Its `deposit` and `withdraw`
+//! instructions implement the five-way contract; `authorize` and
+//! `counter_access` implement the additional two-way contract shared with
+//! Hopper. Unsupported comparator cells remain empty rather than being
+//! synthesized by the runner.
 //!
 //! ## Why this replaced the Quasar-authored `pinocchio_vault.so`
 //!
@@ -17,8 +17,8 @@
 //! from `$quasar_root/target/deploy/pinocchio_vault.so`. That artefact
 //! served as an illustrative no-framework baseline, but its column in
 //! the results table was easy to misread as "the Pinocchio framework".
-//! This crate is built in-tree against Anza's own `pinocchio = "0.10"`
-//! and `pinocchio-system = "0.5"` so the resulting `.so` is a direct,
+//! This crate is built in-tree against Anza's own `pinocchio = "=0.11.2"`
+//! and `pinocchio-system = "=0.6.1"` so the resulting `.so` is a direct,
 //! unambiguous representation of idiomatic Pinocchio. See `AUDIT.md`
 //! recommendation R2.
 //!
@@ -57,7 +57,7 @@ const COUNTER_DATA_LEN: usize = 40;
 #[inline(always)]
 fn process_instruction(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let (disc, rest) = instruction_data
@@ -143,7 +143,11 @@ fn validate_writable(account: &AccountView) -> ProgramResult {
 /// Move `amount` lamports from `user` to `vault` via the system program.
 ///
 /// Accounts: `[user (signer, mut), vault (mut), system_program]`.
-fn process_deposit(program_id: &Address, accounts: &[AccountView], data: &[u8]) -> ProgramResult {
+fn process_deposit(
+    program_id: &Address,
+    accounts: &mut [AccountView],
+    data: &[u8],
+) -> ProgramResult {
     let [user, vault, system_program, ..] = accounts else {
         return Err(ProgramError::NotEnoughAccountKeys);
     };
@@ -170,7 +174,11 @@ fn process_deposit(program_id: &Address, accounts: &[AccountView], data: &[u8]) 
 /// authority (enforced by the PDA seed binding `["vault", user]`).
 ///
 /// Accounts: `[user (signer, mut), vault (mut)]`.
-fn process_withdraw(program_id: &Address, accounts: &[AccountView], data: &[u8]) -> ProgramResult {
+fn process_withdraw(
+    program_id: &Address,
+    accounts: &mut [AccountView],
+    data: &[u8],
+) -> ProgramResult {
     let [user, vault, ..] = accounts else {
         return Err(ProgramError::NotEnoughAccountKeys);
     };
@@ -178,10 +186,7 @@ fn process_withdraw(program_id: &Address, accounts: &[AccountView], data: &[u8])
     validate_authority(user)?;
     let amount = parse_amount(data)?;
 
-    // Owner check. `owner()` is `unsafe` in pinocchio because it aliases
-    // the BPF input buffer; we only deref it briefly for the byte
-    // compare, so no aliasing conflict with the lamport writes below.
-    let owner_bytes = unsafe { user_owner_bytes(vault) };
+    let owner_bytes = user_owner_bytes(vault);
     if owner_bytes != program_id.to_bytes() {
         return Err(ProgramError::InvalidAccountOwner);
     }
@@ -207,7 +212,7 @@ fn process_withdraw(program_id: &Address, accounts: &[AccountView], data: &[u8])
 /// benchmark pure validation cost.
 ///
 /// Accounts: `[user (signer, mut), vault (mut)]`.
-fn process_authorize(program_id: &Address, accounts: &[AccountView]) -> ProgramResult {
+fn process_authorize(program_id: &Address, accounts: &mut [AccountView]) -> ProgramResult {
     let [user, vault, ..] = accounts else {
         return Err(ProgramError::NotEnoughAccountKeys);
     };
@@ -222,7 +227,7 @@ fn process_authorize(program_id: &Address, accounts: &[AccountView]) -> ProgramR
 /// 8 bytes.
 ///
 /// Accounts: `[user (signer, mut), vault (mut)]`.
-fn process_counter_access(program_id: &Address, accounts: &[AccountView]) -> ProgramResult {
+fn process_counter_access(program_id: &Address, accounts: &mut [AccountView]) -> ProgramResult {
     let [user, vault, ..] = accounts else {
         return Err(ProgramError::NotEnoughAccountKeys);
     };
@@ -255,16 +260,8 @@ fn process_counter_access(program_id: &Address, accounts: &[AccountView]) -> Pro
 // Private helpers
 // ---------------------------------------------------------------------------
 
-/// Snapshot the owner address of `view` as a value. `AccountView::owner`
-/// returns a reference that aliases the BPF input buffer, so it is
-/// `unsafe`. This helper narrows the unsafe region to a brief byte copy.
-///
-/// # Safety
-///
-/// Caller must ensure no concurrent mutation of `view`'s header while
-/// this function executes. Callers above only use it for an immediate
-/// byte-array comparison, so the reference does not escape.
+/// Snapshot the owner address of `view` as a value before mutating lamports.
 #[inline(always)]
-unsafe fn user_owner_bytes(view: &AccountView) -> [u8; 32] {
-    unsafe { view.owner() }.to_bytes()
+fn user_owner_bytes(view: &AccountView) -> [u8; 32] {
+    view.owner().to_bytes()
 }

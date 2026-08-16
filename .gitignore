@@ -1,0 +1,88 @@
+# Build output
+/target
+/target/
+**/target/
+Cargo.lock.bak
+
+*.patched.so
+*.so.dbg
+
+# Fuzz / trybuild scratch
+wip/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+
+# Local Solana state
+test-ledger/
+test-output.txt
+*.log
+
+# Bench artefacts
+/results/
+bench/results/
+bench/fixtures/local/
+bench/external/
+**/*program-keypair.json
+
+# Per-package local scratch
+examples/*/.local/
+examples/*/target/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Environment
+.env
+.env.*
+!.env.example
+/out/
+
+# Local tooling state
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.claudeignore
+.codex/
+.openai/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.continue/
+.aider*
+
+# Local notes
+planning/
+docs/_*
+docs/Untitled-*.md
+docs/Now we*.md
+docs/Where *
+docs/fmwk*.md
+docs/*.docx
+docs/*.pdf
+Untitled-*.md
+TODO.md
+NOTES.md
+SCRATCH.md
+
+# Third-party source drops
+quasar-master/
+quasar-master.zip
+pinocchio-main.zip
+*-main.zip
+*-master.zip

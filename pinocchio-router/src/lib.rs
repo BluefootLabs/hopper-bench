@@ -59,7 +59,7 @@ pub const MIN_OUT_NOT_MET: u32 = 1;
 #[inline(always)]
 fn process_instruction(
     _program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let (disc, rest) = instruction_data
@@ -188,7 +188,7 @@ fn process_execute_route(accounts: &[AccountView], data: &[u8]) -> ProgramResult
             data: &swap_data,
             accounts: &metas,
         };
-        pinocchio::cpi::invoke::<2>(&instruction, &[pool, user])?;
+        pinocchio::cpi::invoke::<2, _>(&instruction, &[pool, user])?;
 
         // Measure the hop output: out = after + in - before, checked.
         let after = user.lamports();

@@ -673,7 +673,7 @@ mod tests {
     fn violation_row_falls_short_of_the_gate() {
         let hops = expected_hops(INITIAL_AMOUNT, VIOLATION_CASE.rates).unwrap();
         assert_eq!(hops.last().unwrap().1, VIOLATION_CASE.expected_out);
-        assert!(VIOLATION_CASE.expected_out < VIOLATION_CASE.min_out);
+        assert!(hops.last().unwrap().1 < VIOLATION_CASE.min_out);
     }
 
     #[test]

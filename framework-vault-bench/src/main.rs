@@ -1,6 +1,7 @@
 use {
     mollusk_svm::{program::keyed_account_for_system_program, Mollusk},
     serde::Serialize,
+    sha2::{Digest, Sha256},
     solana_account::Account,
     solana_address::Address,
     solana_instruction::{AccountMeta, Instruction},
@@ -11,22 +12,13 @@ use {
     },
 };
 
-const HOPPER_PROGRAM_ID: Address = Address::new_from_array([7; 32]);
-const QUASAR_PROGRAM_ID: Address = Address::new_from_array(five8_const::decode_32_const(
+// Every framework runs in its own Mollusk instance, so using one program ID
+// cannot cause a registration collision. A shared ID is important here: PDA
+// bump-search cost depends on the program ID, and different IDs would make the
+// supposedly identical PDA validation workload inherently incomparable.
+const SHARED_PROGRAM_ID: Address = Address::new_from_array(five8_const::decode_32_const(
     "33333333333333333333333333333333333333333333",
 ));
-const PINOCCHIO_PROGRAM_ID: Address = Address::new_from_array([
-    0x1e, 0x3c, 0xd6, 0x28, 0x43, 0x80, 0x94, 0x0e, 0x08, 0x62, 0x4c, 0xb8, 0x33, 0x8b, 0x77, 0xdc,
-    0x33, 0x25, 0x75, 0xd1, 0x5f, 0xa3, 0x9a, 0x0f, 0x1d, 0xf1, 0x5e, 0xe0, 0x8f, 0xb8, 0x23, 0xee,
-]);
-// Deterministic Anchor-framework program ID for the cross-framework
-// comparison matrix. Distinct from the other slots so Mollusk can
-// distinguish calls. See `bench/METHODOLOGY.md` for the shared
-// contract the anchor vault must implement.
-const ANCHOR_PROGRAM_ID: Address = Address::new_from_array([
-    0xa7, 0xcb, 0x04, 0x12, 0xe8, 0x55, 0x6f, 0x91, 0x3b, 0x0c, 0xaa, 0xfe, 0x22, 0x40, 0x44, 0x56,
-    0x8d, 0x1e, 0x63, 0x7a, 0x04, 0xcd, 0x15, 0x87, 0xbe, 0xef, 0x00, 0x00, 0xfa, 0xde, 0xd1, 0xee,
-]);
 const SYSTEM_PROGRAM_ID: Address = Address::new_from_array([0; 32]);
 
 const USER_LAMPORTS: u64 = 10_000_000_000;
@@ -57,7 +49,9 @@ struct Methodology {
 #[derive(Serialize)]
 struct FrameworkMetric {
     framework: &'static str,
+    source_revision: String,
     program_id: String,
+    binary_sha256: String,
     authorize_cu: Option<u64>,
     authorize_missing_signature_cu: Option<u64>,
     counter_access_cu: Option<u64>,
@@ -69,19 +63,28 @@ struct FrameworkMetric {
     withdraw_vs_hopper: i64,
     binary_size_bytes: u64,
     binary_size_kib: f64,
+    unsigned_deposit_rejected: bool,
     unsigned_withdraw_rejected: bool,
+    wrong_pda_deposit_rejected: bool,
+    wrong_pda_withdraw_rejected: bool,
+    wrong_system_program_deposit_rejected: bool,
+    overdraw_withdraw_rejected: bool,
 }
 
 #[derive(Serialize)]
 struct Report {
     hopper_root: String,
     quasar_root: Option<String>,
+    anchor_root: Option<String>,
+    anchor_v2_root: Option<String>,
+    star_frame_root: Option<String>,
     methodology: Methodology,
     benchmarks: Vec<FrameworkMetric>,
 }
 
 struct ProgramSpec {
     framework: &'static str,
+    source_revision: String,
     program_id: Address,
     binary_path: PathBuf,
     supports_validation_workloads: bool,
@@ -99,10 +102,16 @@ struct Args {
     quasar_root: Option<PathBuf>,
     /// Optional anchor-vault build root. When provided, an
     /// `anchor` framework entry is appended to the measurement
-    /// matrix. See `bench/METHODOLOGY.md` for the shared contract.
+    /// matrix. See `METHODOLOGY.md` for the shared contract.
     anchor_root: Option<PathBuf>,
+    /// Optional exact-revision Anchor v2 alpha fixture root.
+    anchor_v2_root: Option<PathBuf>,
+    /// Optional exact-revision Star Frame parity fixture root.
+    star_frame_root: Option<PathBuf>,
     out_dir: PathBuf,
+    require_all: bool,
     program_ids: ProgramIdOverrides,
+    source_revisions: SourceRevisionOverrides,
 }
 
 #[derive(Default)]
@@ -111,6 +120,18 @@ struct ProgramIdOverrides {
     pinocchio: Option<Address>,
     quasar: Option<Address>,
     anchor: Option<Address>,
+    anchor_v2: Option<Address>,
+    star_frame: Option<Address>,
+}
+
+#[derive(Default)]
+struct SourceRevisionOverrides {
+    hopper: Option<String>,
+    pinocchio: Option<String>,
+    quasar: Option<String>,
+    anchor: Option<String>,
+    anchor_v2: Option<String>,
+    star_frame: Option<String>,
 }
 
 fn main() {
@@ -124,23 +145,27 @@ fn run() -> Result<(), String> {
     let args = parse_args()?;
     let workspace_root = workspace_root()?;
 
-    // Audit D4 closure: Hopper is the baseline. Pinocchio is the
-    // raw-substrate baseline, built in-tree from `bench/pinocchio-vault`
+    // Audit D4 evidence lane: Hopper is the baseline. Pinocchio is the
+    // raw-substrate baseline, built in-tree from `pinocchio-vault`
     // so the artefact is unambiguously Anza Pinocchio and not a
     // third-party reference. Quasar is the framework-tier comparator,
-    // loaded from `$quasar_root/target/deploy/quasar_vault.so`. Anchor
-    // is optional; pass `--anchor-root <path>` and the anchor_vault.so
-    // there is appended to the matrix. The runner does not auto-discover
-    // in-tree Anchor artifacts because stale local builds can carry a
-    // different declared program ID. Frameworks whose binaries are
-    // missing are skipped and logged rather than erroring out; partial
+    // loaded from `$quasar_root/target/deploy/quasar_vault_current.so`.
+    // Anchor is optional; pass `--anchor-root <path>` to append an explicit
+    // artifact. The runner does not auto-discover Anchor artifacts because a
+    // stale local build could silently change the compared fixture. Frameworks
+    // whose binaries are missing are skipped and logged rather than erroring out; partial
     // runs are valid during development. CI builds require every
-    // framework to be present (see `bench/METHODOLOGY.md`). See
+    // framework to be present (see `METHODOLOGY.md`). See
     // `AUDIT.md` R2 for the rationale behind the column rename.
     let mut specs: Vec<ProgramSpec> = vec![
         ProgramSpec {
             framework: "hopper",
-            program_id: args.program_ids.hopper.unwrap_or(HOPPER_PROGRAM_ID),
+            source_revision: args
+                .source_revisions
+                .hopper
+                .clone()
+                .unwrap_or_else(|| "unrecorded Hopper checkout".to_string()),
+            program_id: args.program_ids.hopper.unwrap_or(SHARED_PROGRAM_ID),
             binary_path: args
                 .hopper_root
                 .join("target/deploy/hopper_parity_vault.so"),
@@ -148,7 +173,10 @@ fn run() -> Result<(), String> {
         },
         ProgramSpec {
             framework: "pinocchio",
-            program_id: args.program_ids.pinocchio.unwrap_or(PINOCCHIO_PROGRAM_ID),
+            source_revision: args.source_revisions.pinocchio.clone().unwrap_or_else(|| {
+                "crates.io pinocchio 0.11.2 + pinocchio-system 0.6.1 (Cargo.lock)".to_string()
+            }),
+            program_id: args.program_ids.pinocchio.unwrap_or(SHARED_PROGRAM_ID),
             binary_path: workspace_root.join("target/deploy/pinocchio_vault.so"),
             supports_validation_workloads: true,
         },
@@ -156,20 +184,98 @@ fn run() -> Result<(), String> {
     if let Some(quasar_root) = &args.quasar_root {
         specs.push(ProgramSpec {
             framework: "quasar",
-            program_id: args.program_ids.quasar.unwrap_or(QUASAR_PROGRAM_ID),
-            binary_path: quasar_root.join("target/deploy/quasar_vault.so"),
+            source_revision: args
+                .source_revisions
+                .quasar
+                .clone()
+                .unwrap_or_else(|| "unrecorded external Quasar checkout".to_string()),
+            program_id: args.program_ids.quasar.unwrap_or(SHARED_PROGRAM_ID),
+            binary_path: preferred_binary(
+                quasar_root,
+                &["quasar_vault_current.so", "quasar_vault.so"],
+            ),
             supports_validation_workloads: false,
         });
     }
-    // Anchor is explicit-only so a stale in-tree artifact cannot silently
-    // change a Hopper/Pinocchio/Quasar comparison matrix.
+    // Legacy Anchor remains explicit-only for the older development runner.
     if let Some(anchor_root) = &args.anchor_root {
         specs.push(ProgramSpec {
             framework: "anchor",
-            program_id: args.program_ids.anchor.unwrap_or(ANCHOR_PROGRAM_ID),
-            binary_path: anchor_root.join("target/deploy/anchor_vault.so"),
+            source_revision: args
+                .source_revisions
+                .anchor
+                .clone()
+                .unwrap_or_else(|| "unrecorded legacy Anchor checkout".to_string()),
+            program_id: args.program_ids.anchor.unwrap_or(
+                Address::from_str("CHzdmCgb3dwfqBmkxHwZBAnd1emCMWpipHwRZe1rRbvM")
+                    .map_err(|error| format!("invalid legacy Anchor fixture ID: {error}"))?,
+            ),
+            binary_path: preferred_binary(anchor_root, &["anchor_vault.so"]),
             supports_validation_workloads: true,
         });
+    }
+    // Anchor v2 is a distinct explicit comparator so the legacy --anchor-root
+    // path cannot accidentally load a one-byte-discriminator alpha fixture.
+    if let Some(anchor_v2_root) = &args.anchor_v2_root {
+        specs.push(ProgramSpec {
+            framework: "anchor-v2",
+            source_revision: args
+                .source_revisions
+                .anchor_v2
+                .clone()
+                .unwrap_or_else(|| "unrecorded external Anchor v2 checkout".to_string()),
+            program_id: args.program_ids.anchor_v2.unwrap_or(SHARED_PROGRAM_ID),
+            binary_path: preferred_binary(anchor_v2_root, &["anchor_v2_vault.so", "vault_v2.so"]),
+            supports_validation_workloads: false,
+        });
+    }
+    if let Some(star_frame_root) = &args.star_frame_root {
+        specs.push(ProgramSpec {
+            framework: "star-frame",
+            source_revision: args
+                .source_revisions
+                .star_frame
+                .clone()
+                .unwrap_or_else(|| "unrecorded external Star Frame checkout".to_string()),
+            program_id: args.program_ids.star_frame.unwrap_or(SHARED_PROGRAM_ID),
+            binary_path: preferred_binary(star_frame_root, &["star_frame_vault.so"]),
+            supports_validation_workloads: false,
+        });
+    }
+
+    if args.require_all {
+        let missing = specs
+            .iter()
+            .filter(|spec| !spec.binary_path.is_file())
+            .map(|spec| format!("{} ({})", spec.framework, spec.binary_path.display()))
+            .collect::<Vec<_>>();
+        if !missing.is_empty() {
+            return Err(format!(
+                "--require-all refused a partial framework matrix; missing: {}",
+                missing.join(", ")
+            ));
+        }
+        let expected_frameworks = ["hopper", "pinocchio", "quasar", "anchor-v2", "star-frame"];
+        if specs.len() != expected_frameworks.len()
+            || expected_frameworks
+                .iter()
+                .any(|expected| !specs.iter().any(|spec| spec.framework == *expected))
+        {
+            return Err(format!(
+                "--require-all expects exactly Hopper, Pinocchio, Quasar, Anchor v2, and Star Frame; configured: {}",
+                specs.iter().map(|spec| spec.framework).collect::<Vec<_>>().join(", ")
+            ));
+        }
+        let shared_program_id = specs[0].program_id;
+        if specs
+            .iter()
+            .any(|spec| spec.program_id != shared_program_id)
+        {
+            return Err(
+                "--require-all requires one shared program ID so PDA bump-search CU is comparable"
+                    .to_string(),
+            );
+        }
     }
 
     // Hopper baseline is required. Other frameworks are skipped with
@@ -230,15 +336,27 @@ fn run() -> Result<(), String> {
             .quasar_root
             .as_ref()
             .map(|p| p.display().to_string()),
+        anchor_root: args
+            .anchor_root
+            .as_ref()
+            .map(|p| p.display().to_string()),
+        anchor_v2_root: args
+            .anchor_v2_root
+            .as_ref()
+            .map(|p| p.display().to_string()),
+        star_frame_root: args
+            .star_frame_root
+            .as_ref()
+            .map(|p| p.display().to_string()),
         methodology: Methodology {
             runner: "mollusk-svm shared host runner loading every present framework's compiled SBF binary",
             samples: SHARED_USER_CASES.len(),
             authorize: "average across shared deterministic user seed cases; signer + writable + PDA validation only on the same ['vault', user] PDA shape with no CPI or lamport mutation; null when an upstream comparator does not implement this instruction",
             authorize_failure: "missing-signature variant of the authorize path; must fail without mutating balances and exposes the early validation cost; null when an upstream comparator does not implement authorize",
-            counter_access: "average across shared deterministic user seed cases; same ['vault', user] PDA plus [authority:32][counter:8] state, with Anchor using its 8-byte AccountLoader discriminator in front of the same body; validated and incremented without CPI or lamport mutation; null when an upstream comparator does not implement this instruction",
+            counter_access: "average across shared deterministic user seed cases; same ['vault', user] PDA plus [authority:32][counter:8] state; validated and incremented without CPI or lamport mutation; null when an upstream comparator does not implement this instruction",
             deposit: "average across shared deterministic user seed cases; user signer -> program-owned vault PDA via system-program transfer CPI with PDA seeds [\"vault\", user]",
             withdraw: "average across shared deterministic user seed cases; program-owned vault PDA -> user via direct lamport mutation after signer and PDA validation",
-            safety_check: "unsigned withdraw must fail without mutating balances",
+            safety_check: "unsigned deposit, unsigned withdraw, wrong-PDA deposit, wrong-PDA withdraw, wrong-system-program deposit, and overdraw withdraw must all fail without mutating balances; any failure aborts the report",
         },
         benchmarks,
     };
@@ -268,7 +386,7 @@ fn run() -> Result<(), String> {
         "Deposit",
         "Withdraw",
         "Binary KiB",
-        "Safety"
+        "Parity"
     );
     for benchmark in &report.benchmarks {
         println!(
@@ -281,11 +399,7 @@ fn run() -> Result<(), String> {
             benchmark.deposit_cu,
             benchmark.withdraw_cu,
             benchmark.binary_size_kib,
-            if benchmark.unsigned_withdraw_rejected {
-                "rejected"
-            } else {
-                "FAILED"
-            }
+            "passed"
         );
     }
     println!();
@@ -299,8 +413,12 @@ fn parse_args() -> Result<Args, String> {
     let mut hopper_root = None;
     let mut quasar_root = None;
     let mut anchor_root: Option<PathBuf> = None;
+    let mut anchor_v2_root: Option<PathBuf> = None;
+    let mut star_frame_root: Option<PathBuf> = None;
     let mut out_dir = None;
+    let mut require_all = false;
     let mut program_ids = ProgramIdOverrides::default();
+    let mut source_revisions = SourceRevisionOverrides::default();
     let mut args = env::args().skip(1);
 
     while let Some(arg) = args.next() {
@@ -323,11 +441,26 @@ fn parse_args() -> Result<Args, String> {
                     .ok_or_else(|| "missing value for --anchor-root".to_string())?;
                 anchor_root = Some(PathBuf::from(value));
             }
+            "--anchor-v2-root" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "missing value for --anchor-v2-root".to_string())?;
+                anchor_v2_root = Some(PathBuf::from(value));
+            }
+            "--star-frame-root" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "missing value for --star-frame-root".to_string())?;
+                star_frame_root = Some(PathBuf::from(value));
+            }
             "--out-dir" => {
                 let value = args
                     .next()
                     .ok_or_else(|| "missing value for --out-dir".to_string())?;
                 out_dir = Some(PathBuf::from(value));
+            }
+            "--require-all" => {
+                require_all = true;
             }
             "--hopper-program-id" => {
                 let value = args
@@ -353,9 +486,42 @@ fn parse_args() -> Result<Args, String> {
                     .ok_or_else(|| "missing value for --anchor-program-id".to_string())?;
                 program_ids.anchor = Some(parse_program_id("--anchor-program-id", &value)?);
             }
+            "--anchor-v2-program-id" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "missing value for --anchor-v2-program-id".to_string())?;
+                program_ids.anchor_v2 = Some(parse_program_id("--anchor-v2-program-id", &value)?);
+            }
+            "--star-frame-program-id" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| "missing value for --star-frame-program-id".to_string())?;
+                program_ids.star_frame = Some(parse_program_id("--star-frame-program-id", &value)?);
+            }
+            "--hopper-source-revision" => {
+                source_revisions.hopper = Some(next_value(&mut args, "--hopper-source-revision")?);
+            }
+            "--pinocchio-source-revision" => {
+                source_revisions.pinocchio =
+                    Some(next_value(&mut args, "--pinocchio-source-revision")?);
+            }
+            "--quasar-source-revision" => {
+                source_revisions.quasar = Some(next_value(&mut args, "--quasar-source-revision")?);
+            }
+            "--anchor-source-revision" => {
+                source_revisions.anchor = Some(next_value(&mut args, "--anchor-source-revision")?);
+            }
+            "--anchor-v2-source-revision" => {
+                source_revisions.anchor_v2 =
+                    Some(next_value(&mut args, "--anchor-v2-source-revision")?);
+            }
+            "--star-frame-source-revision" => {
+                source_revisions.star_frame =
+                    Some(next_value(&mut args, "--star-frame-source-revision")?);
+            }
             _ => {
                 return Err(format!(
-                    "unknown argument '{arg}'; expected [--hopper-root <path>] [--quasar-root <path>] [--anchor-root <path>] [--out-dir <path>] [--hopper-program-id <id>] [--pinocchio-program-id <id>] [--quasar-program-id <id>] [--anchor-program-id <id>]"
+                    "unknown argument '{arg}'; expected framework roots, --out-dir, --require-all, program-ID overrides, or source-revision overrides"
                 ));
             }
         }
@@ -368,19 +534,34 @@ fn parse_args() -> Result<Args, String> {
         .unwrap_or_else(|| workspace_root.clone());
     let quasar_root = quasar_root.map(|p| canonicalize_existing(&p)).transpose()?;
     let anchor_root = anchor_root.map(|p| canonicalize_existing(&p)).transpose()?;
+    let anchor_v2_root = anchor_v2_root
+        .map(|p| canonicalize_existing(&p))
+        .transpose()?;
+    let star_frame_root = star_frame_root
+        .map(|p| canonicalize_existing(&p))
+        .transpose()?;
     let out_dir = match out_dir {
         Some(path) if path.is_absolute() => path,
         Some(path) => workspace_root.join(path),
-        None => workspace_root.join("bench/results/framework-vaults"),
+        None => workspace_root.join("results/framework-vaults"),
     };
 
     Ok(Args {
         hopper_root,
         quasar_root,
         anchor_root,
+        anchor_v2_root,
+        star_frame_root,
         out_dir,
+        require_all,
         program_ids,
+        source_revisions,
     })
+}
+
+fn next_value(args: &mut impl Iterator<Item = String>, flag: &str) -> Result<String, String> {
+    args.next()
+        .ok_or_else(|| format!("missing value for {flag}"))
 }
 
 fn parse_program_id(flag: &str, value: &str) -> Result<Address, String> {
@@ -399,6 +580,15 @@ fn workspace_root() -> Result<PathBuf, String> {
 
 fn canonicalize_existing(path: &Path) -> Result<PathBuf, String> {
     fs::canonicalize(path).map_err(|err| format!("failed to resolve {}: {err}", path.display()))
+}
+
+fn preferred_binary(root: &Path, names: &[&str]) -> PathBuf {
+    let deploy = root.join("target/deploy");
+    names
+        .iter()
+        .map(|name| deploy.join(name))
+        .find(|path| path.is_file())
+        .unwrap_or_else(|| deploy.join(names[0]))
 }
 
 fn ensure_file(path: &Path) -> Result<(), String> {
@@ -427,14 +617,45 @@ fn run_program(spec: &ProgramSpec) -> Result<FrameworkMetric, String> {
     };
     let deposit_cu = average_cu(spec, run_deposit_case)?;
     let withdraw_cu = average_cu(spec, run_withdraw_case)?;
+    let unsigned_deposit_rejected = run_unsigned_deposit_rejection(spec, shared_user(0))?;
     let unsigned_withdraw_rejected = run_unsigned_withdraw_rejection(spec, shared_user(0))?;
+    let wrong_pda_deposit_rejected = run_wrong_pda_deposit_rejection(spec, shared_user(0))?;
+    let wrong_pda_withdraw_rejected = run_wrong_pda_withdraw_rejection(spec, shared_user(0))?;
+    let wrong_system_program_deposit_rejected =
+        run_wrong_system_program_deposit_rejection(spec, shared_user(0))?;
+    let overdraw_withdraw_rejected = run_overdraw_withdraw_rejection(spec, shared_user(0))?;
+    let failed_checks = [
+        ("unsigned deposit", unsigned_deposit_rejected),
+        ("unsigned withdraw", unsigned_withdraw_rejected),
+        ("wrong-PDA deposit", wrong_pda_deposit_rejected),
+        ("wrong-PDA withdraw", wrong_pda_withdraw_rejected),
+        (
+            "wrong-system-program deposit",
+            wrong_system_program_deposit_rejected,
+        ),
+        ("overdraw withdraw", overdraw_withdraw_rejected),
+    ]
+    .into_iter()
+    .filter_map(|(name, passed)| (!passed).then_some(name))
+    .collect::<Vec<_>>();
+    if !failed_checks.is_empty() {
+        return Err(format!(
+            "{} failed required parity checks: {}",
+            spec.framework,
+            failed_checks.join(", ")
+        ));
+    }
     let binary_size_bytes = fs::metadata(&spec.binary_path)
         .map_err(|err| format!("failed to stat {}: {err}", spec.binary_path.display()))?
         .len();
+    let binary = fs::read(&spec.binary_path)
+        .map_err(|err| format!("failed to hash {}: {err}", spec.binary_path.display()))?;
 
     Ok(FrameworkMetric {
         framework: spec.framework,
+        source_revision: spec.source_revision.clone(),
         program_id: spec.program_id.to_string(),
+        binary_sha256: format!("{:x}", Sha256::digest(binary)),
         authorize_cu,
         authorize_missing_signature_cu,
         counter_access_cu,
@@ -446,7 +667,12 @@ fn run_program(spec: &ProgramSpec) -> Result<FrameworkMetric, String> {
         withdraw_vs_hopper: 0,
         binary_size_bytes,
         binary_size_kib: binary_size_bytes as f64 / 1024.0,
+        unsigned_deposit_rejected,
         unsigned_withdraw_rejected,
+        wrong_pda_deposit_rejected,
+        wrong_pda_withdraw_rejected,
+        wrong_system_program_deposit_rejected,
+        overdraw_withdraw_rejected,
     })
 }
 
@@ -493,22 +719,105 @@ fn run_deposit_case(spec: &ProgramSpec, user: Address) -> Result<u64, String> {
     let user_after = lamports_for(&result.resulting_accounts, &user)?;
     let vault_after = lamports_for(&result.resulting_accounts, &vault)?;
 
-    if user_after != USER_LAMPORTS - DEPOSIT_AMOUNT {
+    if user_after != USER_LAMPORTS - DEPOSIT_AMOUNT || vault_after != DEPOSIT_AMOUNT {
         return Err(format!(
-            "{} deposit user lamports mismatch: expected {}, got {}",
+            "{} deposit balance mismatch: expected user={} vault={}, got user={} vault={}",
             spec.framework,
             USER_LAMPORTS - DEPOSIT_AMOUNT,
+            DEPOSIT_AMOUNT,
             user_after,
-        ));
-    }
-    if vault_after != DEPOSIT_AMOUNT {
-        return Err(format!(
-            "{} deposit vault lamports mismatch: expected {}, got {}",
-            spec.framework, DEPOSIT_AMOUNT, vault_after,
+            vault_after,
         ));
     }
 
     Ok(result.compute_units_consumed)
+}
+
+fn run_unsigned_deposit_rejection(spec: &ProgramSpec, user: Address) -> Result<bool, String> {
+    let mollusk = mollusk(spec)?;
+    let (system_program, system_program_account) = keyed_account_for_system_program();
+    let vault = vault_address(&spec.program_id, &user);
+    let result = mollusk.process_instruction(
+        &deposit_instruction(spec, user, false, vault, system_program, DEPOSIT_AMOUNT),
+        &[
+            (user, Account::new(USER_LAMPORTS, 0, &SYSTEM_PROGRAM_ID)),
+            (vault, Account::new(0, 0, &spec.program_id)),
+            (system_program, system_program_account),
+        ],
+    );
+
+    if result.program_result.is_ok() {
+        return Ok(false);
+    }
+
+    Ok(
+        lamports_for(&result.resulting_accounts, &user)? == USER_LAMPORTS
+            && lamports_for(&result.resulting_accounts, &vault)? == 0,
+    )
+}
+
+fn run_wrong_pda_deposit_rejection(spec: &ProgramSpec, user: Address) -> Result<bool, String> {
+    let mollusk = mollusk(spec)?;
+    let (system_program, system_program_account) = keyed_account_for_system_program();
+    let expected = vault_address(&spec.program_id, &user);
+    let wrong_vault = different_address(expected);
+    let result = mollusk.process_instruction(
+        &deposit_instruction(
+            spec,
+            user,
+            true,
+            wrong_vault,
+            system_program,
+            DEPOSIT_AMOUNT,
+        ),
+        &[
+            (user, Account::new(USER_LAMPORTS, 0, &SYSTEM_PROGRAM_ID)),
+            (wrong_vault, Account::new(0, 0, &spec.program_id)),
+            (system_program, system_program_account),
+        ],
+    );
+
+    if result.program_result.is_ok() {
+        return Ok(false);
+    }
+
+    Ok(
+        lamports_for(&result.resulting_accounts, &user)? == USER_LAMPORTS
+            && lamports_for(&result.resulting_accounts, &wrong_vault)? == 0,
+    )
+}
+
+fn run_wrong_system_program_deposit_rejection(
+    spec: &ProgramSpec,
+    user: Address,
+) -> Result<bool, String> {
+    let mollusk = mollusk(spec)?;
+    let vault = vault_address(&spec.program_id, &user);
+    let wrong_system_program = different_address(SYSTEM_PROGRAM_ID);
+    let result = mollusk.process_instruction(
+        &deposit_instruction(
+            spec,
+            user,
+            true,
+            vault,
+            wrong_system_program,
+            DEPOSIT_AMOUNT,
+        ),
+        &[
+            (user, Account::new(USER_LAMPORTS, 0, &SYSTEM_PROGRAM_ID)),
+            (vault, Account::new(0, 0, &spec.program_id)),
+            (wrong_system_program, Account::new(0, 0, &SYSTEM_PROGRAM_ID)),
+        ],
+    );
+
+    if result.program_result.is_ok() {
+        return Ok(false);
+    }
+
+    Ok(
+        lamports_for(&result.resulting_accounts, &user)? == USER_LAMPORTS
+            && lamports_for(&result.resulting_accounts, &vault)? == 0,
+    )
 }
 
 fn run_authorize_case(spec: &ProgramSpec, user: Address) -> Result<u64, String> {
@@ -691,6 +1000,65 @@ fn run_unsigned_withdraw_rejection(spec: &ProgramSpec, user: Address) -> Result<
     Ok(user_after == USER_LAMPORTS && vault_after == WITHDRAW_VAULT_LAMPORTS)
 }
 
+fn run_wrong_pda_withdraw_rejection(spec: &ProgramSpec, user: Address) -> Result<bool, String> {
+    let mollusk = mollusk(spec)?;
+    let expected = vault_address(&spec.program_id, &user);
+    let wrong_vault = different_address(expected);
+    let result = mollusk.process_instruction(
+        &withdraw_instruction(spec, user, true, wrong_vault, WITHDRAW_AMOUNT),
+        &[
+            (user, Account::new(USER_LAMPORTS, 0, &SYSTEM_PROGRAM_ID)),
+            (
+                wrong_vault,
+                Account::new(WITHDRAW_VAULT_LAMPORTS, 0, &spec.program_id),
+            ),
+        ],
+    );
+
+    if result.program_result.is_ok() {
+        return Ok(false);
+    }
+
+    Ok(
+        lamports_for(&result.resulting_accounts, &user)? == USER_LAMPORTS
+            && lamports_for(&result.resulting_accounts, &wrong_vault)? == WITHDRAW_VAULT_LAMPORTS,
+    )
+}
+
+fn run_overdraw_withdraw_rejection(spec: &ProgramSpec, user: Address) -> Result<bool, String> {
+    let mollusk = mollusk(spec)?;
+    let vault = vault_address(&spec.program_id, &user);
+    // Keep total lamports equal before and after a hypothetical pair of
+    // wrapping operations. An unchecked implementation would transform
+    // (MAX - V, V) into (0, MAX) and could otherwise evade Mollusk's balance
+    // conservation check. Both accounts are program-owned in this special
+    // arithmetic probe so the runtime cannot reject the wrapped user debit as
+    // an external-account spend; checked implementations must reject first.
+    let user_lamports = u64::MAX - WITHDRAW_VAULT_LAMPORTS;
+    let overdraw_amount = WITHDRAW_VAULT_LAMPORTS
+        .checked_add(1)
+        .ok_or_else(|| "overdraw fixture amount overflowed".to_string())?;
+    let result = mollusk.process_instruction(
+        &withdraw_instruction(spec, user, true, vault, overdraw_amount),
+        &[
+            (user, Account::new(user_lamports, 0, &spec.program_id)),
+            (
+                vault,
+                Account::new(WITHDRAW_VAULT_LAMPORTS, 0, &spec.program_id),
+            ),
+        ],
+    );
+
+    if result.program_result.is_ok() {
+        return Ok(false);
+    }
+
+    Ok(
+        lamports_for(&result.resulting_accounts, &user)? == user_lamports
+            && lamports_for(&result.resulting_accounts, &vault)? == WITHDRAW_VAULT_LAMPORTS,
+    )
+}
+
 fn mollusk(spec: &ProgramSpec) -> Result<Mollusk, String> {
     Ok(Mollusk::new(
         &spec.program_id,
@@ -709,12 +1077,22 @@ fn vault_address(program_id: &Address, user: &Address) -> Address {
     vault
 }
 
+fn different_address(address: Address) -> Address {
+    let mut bytes = address.to_bytes();
+    bytes[0] ^= 0xff;
+    Address::new_from_array(bytes)
+}
+
 fn is_anchor(spec: &ProgramSpec) -> bool {
-    spec.framework == "anchor"
+    spec.framework.starts_with("anchor")
 }
 
 fn instruction_data(spec: &ProgramSpec, discriminator: u8) -> Vec<u8> {
-    if is_anchor(spec) {
+    // The legacy Anchor comparator uses its default 8-byte discriminator.
+    // The pinned Anchor v2 parity fixture explicitly declares one-byte
+    // discriminators 0 and 1, matching Hopper, Quasar, Star Frame, and raw
+    // Pinocchio for this contract.
+    if spec.framework == "anchor" {
         let mut data = vec![0u8; 8];
         data[0] = discriminator;
         data
@@ -862,13 +1240,14 @@ fn counter_offset(spec: &ProgramSpec) -> usize {
 
 fn csv_report(report: &Report) -> String {
     let mut out = String::from(
-        "Framework,ProgramId,AuthorizeCu,AuthorizeMissingSignatureCu,CounterAccessCu,DepositCu,WithdrawCu,AuthorizeVsHopper,CounterAccessVsHopper,DepositVsHopper,WithdrawVsHopper,BinarySizeBytes,BinarySizeKiB,UnsignedWithdrawRejected\n",
+        "Framework,SourceRevision,ProgramId,AuthorizeCu,AuthorizeMissingSignatureCu,CounterAccessCu,DepositCu,WithdrawCu,AuthorizeVsHopper,CounterAccessVsHopper,DepositVsHopper,WithdrawVsHopper,BinarySizeBytes,BinarySizeKiB,UnsignedDepositRejected,UnsignedWithdrawRejected,WrongPdaDepositRejected,WrongPdaWithdrawRejected,WrongSystemProgramDepositRejected,OverdrawWithdrawRejected\n",
     );
 
     for benchmark in &report.benchmarks {
         out.push_str(&format!(
-            "{},{},{},{},{},{},{},{},{},{},{},{},{:.2},{}\n",
+            "{},{},{},{},{},{},{},{},{},{},{},{},{},{:.2},{},{},{},{},{},{}\n",
             benchmark.framework,
+            csv_field(&benchmark.source_revision),
             benchmark.program_id,
             csv_opt_u64(benchmark.authorize_cu),
             csv_opt_u64(benchmark.authorize_missing_signature_cu),
@@ -881,7 +1260,12 @@ fn csv_report(report: &Report) -> String {
             benchmark.withdraw_vs_hopper,
             benchmark.binary_size_bytes,
             benchmark.binary_size_kib,
+            benchmark.unsigned_deposit_rejected,
             benchmark.unsigned_withdraw_rejected,
+            benchmark.wrong_pda_deposit_rejected,
+            benchmark.wrong_pda_withdraw_rejected,
+            benchmark.wrong_system_program_deposit_rejected,
+            benchmark.overdraw_withdraw_rejected,
         ));
     }
 
@@ -898,4 +1282,15 @@ fn csv_opt_u64(value: Option<u64>) -> String {
 
 fn csv_opt_i64(value: Option<i64>) -> String {
     value.map_or_else(String::new, |value| value.to_string())
+}
+
+fn csv_field(value: &str) -> String {
+    if value
+        .bytes()
+        .any(|byte| matches!(byte, b',' | b'"' | b'\r' | b'\n'))
+    {
+        format!("\"{}\"", value.replace('"', "\"\""))
+    } else {
+        value.to_string()
+    }
 }

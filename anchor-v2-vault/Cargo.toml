@@ -1,0 +1,39 @@
+[package]
+name = "anchor-v2-vault"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Exact-revision Anchor v2 vault parity target for Hopper benchmarks"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "anchor_v2_vault"
+
+[features]
+default = ["no-log-ix-name"]
+no-entrypoint = []
+no-log-ix-name = []
+
+[dependencies]
+# Unpublished anchor-next alpha snapshot whose source package version is
+# 2.0.0-rc.1, reviewed on 2026-08-15. The revision is part of benchmark
+# provenance and must move only with a new recorded evidence run.
+anchor-lang = { git = "https://github.com/otter-sec/anchor", rev = "e8d0e47d3ad3825982a399ef9d2769bc1f124259", package = "anchor-lang", default-features = false, features = ["alloc"] }
+pinocchio = { version = "=0.11.2", default-features = false, features = ["copy"] }
+pinocchio-system = "=0.6.1"
+wincode = { version = "0.5", features = ["derive"] }
+
+[workspace]
+
+[profile.release]
+overflow-checks = false
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+
+[profile.release.build-override]
+opt-level = 3
+codegen-units = 1
+
+[lints.rust.unexpected_cfgs]
+level = "allow"

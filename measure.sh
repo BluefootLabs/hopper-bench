@@ -2,8 +2,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+HOPPER_ROOT="${HOPPER_ROOT:-$SCRIPT_DIR/../Hopper-Solana-Zero-copy-State-Framework}"
+HOPPER_ROOT="$(cd "$HOPPER_ROOT" && pwd)"
 
-cd "$ROOT_DIR"
-cargo run -p hopper-cli -- profile bench "$@"
+cargo run --manifest-path "$HOPPER_ROOT/Cargo.toml" -p hopper-cli --locked -- \
+  profile bench --bench-root "$SCRIPT_DIR" "$@"
 

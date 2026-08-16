@@ -1,5 +1,11 @@
 [workspace]
-exclude = ["anchor-vault", "docker"]
+exclude = [
+    "anchor-vault",
+    "anchor-v2-vault",
+    "docker",
+    "quasar-vault-current",
+    "star-frame-vault",
+]
 members = [
     "hopper-bench",
     "framework-vault-bench",
@@ -14,8 +20,8 @@ resolver = "2"
 
 [workspace.dependencies]
 five8_const = "0.1"
-pinocchio = { version = "0.10", features = ["cpi", "copy"] }
-pinocchio-system = "0.5"
+pinocchio = { version = "=0.11.2", features = ["copy"] }
+pinocchio-system = "=0.6.1"
 pinocchio-token = "0.5"
 
 [workspace.lints.rust]

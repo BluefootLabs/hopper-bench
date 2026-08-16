@@ -44,7 +44,7 @@ pub const SWAP_DISCRIMINATOR: u8 = 0;
 #[inline(always)]
 fn process_instruction(
     program_id: &Address,
-    accounts: &[AccountView],
+    accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     let args = parse_swap(instruction_data)?;
@@ -110,15 +110,16 @@ pub fn swap_out(amount: u64, rate_num: u32, rate_den: u32) -> Result<u64, Progra
 /// balance is written, so a failing swap mutates nothing.
 ///
 /// Accounts: `[pool (writable, owned by this program), user (writable)]`.
-fn process_swap(program_id: &Address, accounts: &[AccountView], args: &SwapArgs) -> ProgramResult {
+fn process_swap(
+    program_id: &Address,
+    accounts: &mut [AccountView],
+    args: &SwapArgs,
+) -> ProgramResult {
     let [pool, user, ..] = accounts else {
         return Err(ProgramError::NotEnoughAccountKeys);
     };
 
-    // Owner check on the pool. `owner()` is `unsafe` in pinocchio
-    // because it aliases the BPF input buffer; the byte copy below is
-    // immediate and the reference does not escape.
-    let pool_owner = unsafe { owner_bytes(pool) };
+    let pool_owner = owner_bytes(pool);
     if pool_owner != program_id.to_bytes() {
         return Err(ProgramError::InvalidAccountOwner);
     }
@@ -157,16 +158,9 @@ fn process_swap(program_id: &Address, accounts: &[AccountView], args: &SwapArgs)
 
 /// Snapshot the owner address of `view` as a value.
 ///
-/// # Safety
-///
-/// Caller must ensure no concurrent mutation of `view`'s header while
-/// this function executes. Callers above only use it for an immediate
-/// byte-array comparison, so the reference does not escape.
 #[inline(always)]
-unsafe fn owner_bytes(view: &AccountView) -> [u8; 32] {
-    // SAFETY: `owner()` aliases the BPF input buffer; the value is
-    // copied out immediately and no reference escapes this call.
-    unsafe { view.owner() }.to_bytes()
+fn owner_bytes(view: &AccountView) -> [u8; 32] {
+    view.owner().to_bytes()
 }
 
 #[cfg(test)]

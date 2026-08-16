@@ -1,16 +1,18 @@
 # Hopper CU Golden Baselines
 #
 # Each entry defines the maximum expected compute units for a single
-# invocation of a Hopper primitive. CI fails if any measurement exceeds
-# its budget by more than the configured tolerance (default: 5%).
+# invocation of a Hopper primitive. The benchmark gate fails if any measurement
+# exceeds its budget by more than the configured tolerance (default: 5%).
 #
 # To update after an intentional CU change:
 #   1. Run `./measure.sh --update`
 #   2. Review the diff and commit.
 
 [meta]
-framework_version = "0.1.0"
-measured_on = "2026-04-01"
+baseline_origin_version = "0.1.0"
+release_train = "0.3.0"
+last_measured_on = "2026-04-01"
+status = "historical budgets; refresh on the pinned 0.3 toolchain before publication"
 tolerance_percent = 5
 
 # -- Validation Tier 1 (own-program accounts) -------------------------

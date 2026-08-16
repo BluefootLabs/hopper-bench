@@ -1,0 +1,39 @@
+# Exact source revisions for the current same-behavior vault matrix.
+# Update only with a new benchmark evidence run.
+
+[toolchain]
+host_rust = "1.96.0"
+cargo_build_sbf = "4.1.0"
+platform_tools = "v1.54"
+sbf_rust = "1.89.0-dev"
+
+[anchor_v2]
+repository = "https://github.com/otter-sec/anchor"
+revision = "e8d0e47d3ad3825982a399ef9d2769bc1f124259"
+source_version = "2.0.0-rc.1"
+status = "unpublished v2 alpha snapshot"
+reviewed_at = "2026-08-15"
+
+[quasar]
+repository = "https://github.com/blueshift-gg/quasar"
+revision = "03617018c2665340abc63dc9f7becda55a25ce48"
+source_version = "0.1.0"
+reviewed_at = "2026-08-15"
+
+[star_frame]
+repository = "https://github.com/staratlasmeta/star_frame"
+revision = "6936d582a942760b67728059be651473645ee099"
+source_version = "0.30.0"
+reviewed_at = "2026-08-15"
+
+[pinocchio]
+repository = "https://github.com/anza-xyz/pinocchio"
+source = "crates.io"
+package = "pinocchio"
+version = "0.11.2"
+checksum = "a6cababcb62a2e739c7078ae16eda02789a6e3edd21bbdded864e85c38a7914d"
+upstream_tag = "pinocchio@v0.11.2"
+system_package = "pinocchio-system"
+system_version = "0.6.1"
+system_checksum = "f3ae2ee67b42e2ac797dd88312da473c895660e270d8093e0ba2749b885b5778"
+reviewed_at = "2026-08-15"
