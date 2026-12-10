@@ -33,7 +33,7 @@ snapshot. This document describes the runner and retained result exactly.
 |---|---|---|---|
 | **Hopper** | `$hopper_root/target/deploy/hopper_parity_vault.so` | Exact Hopper commit in `build-provenance.json` | Required baseline |
 | **Pinocchio** | `target/deploy/pinocchio_vault.so` | crates.io Pinocchio 0.11.2 and system 0.6.1 checksums in `competitors.lock` | Required |
-| **Quasar** | `quasar-vault-current/target/deploy/quasar_vault_current.so` | Quasar 0.1.0 source revision in `competitors.lock` | Required |
+| **Quasar** | `quasar-vault-current/target/deploy/quasar_vault_current.so` | Pinned `0.1.0-release` branch snapshot in `competitors.lock`; beta, unaudited, no public release | Required |
 | **Anchor v2** | `anchor-v2-vault/target/deploy/anchor_v2_vault.so` | Unpublished Anchor v2 alpha revision in `competitors.lock` | Required |
 | **Star Frame** | `star-frame-vault/target/deploy/star_frame_vault.so` | Star Frame 0.30.0 revision in `competitors.lock` | Required |
 
@@ -77,6 +77,8 @@ fixture uses explicit one-byte **instruction** discriminators, matching the
 other four fixtures. The legacy Anchor comparator is outside this matrix.
 
 ## Measured rows and parity probes
+
+For local size comparisons, `--pinocchio-root` selects a freshly built fixture instead of the workspace artifact. `--hopper-transfers-root` adds a second Hopper ELF built with `transfers-only`; it runs the same deposit, withdraw and six rejection cases without claiming authorize or counter support. Both flags take a directory containing `target/deploy`. The full Hopper baseline remains mandatory; the additional row does not belong in the strict five-framework release matrix.
 
 Each successful CU row is executed against 8 deterministic shared user seeds.
 The runner reports the integer mean and creates a new Mollusk instance per case,

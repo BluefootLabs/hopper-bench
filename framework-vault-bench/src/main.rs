@@ -94,6 +94,8 @@ struct Args {
     /// Main Hopper framework checkout. The benchmark product lives in a
     /// separate repo, so Hopper artifacts are loaded from this path.
     hopper_root: PathBuf,
+    hopper_transfers_root: Option<PathBuf>,
+    pinocchio_root: Option<PathBuf>,
     /// Optional quasar-vault build root. When provided, a `quasar`
     /// framework entry is appended to the matrix. Quasar is an
     /// external project (blueshift-gg/quasar); pass `--quasar-root
@@ -144,6 +146,14 @@ fn main() {
 fn run() -> Result<(), String> {
     let args = parse_args()?;
     let workspace_root = workspace_root()?;
+    let pinocchio_binary = args
+        .pinocchio_root
+        .as_ref()
+        .unwrap_or(&workspace_root)
+        .join("target/deploy/pinocchio_vault.so");
+    if args.pinocchio_root.is_some() {
+        ensure_file(&pinocchio_binary)?;
+    }
 
     // Audit D4 evidence lane: Hopper is the baseline. Pinocchio is the
     // raw-substrate baseline, built in-tree from `pinocchio-vault`
@@ -177,10 +187,21 @@ fn run() -> Result<(), String> {
                 "crates.io pinocchio 0.11.2 + pinocchio-system 0.6.1 (Cargo.lock)".to_string()
             }),
             program_id: args.program_ids.pinocchio.unwrap_or(SHARED_PROGRAM_ID),
-            binary_path: workspace_root.join("target/deploy/pinocchio_vault.so"),
+            binary_path: pinocchio_binary,
             supports_validation_workloads: true,
         },
     ];
+    if let Some(root) = &args.hopper_transfers_root {
+        let binary_path = root.join("target/deploy/hopper_parity_vault.so");
+        ensure_file(&binary_path)?;
+        specs.push(ProgramSpec {
+            framework: "hopper-transfers-only",
+            source_revision: "unrecorded transfers-only build".to_string(),
+            program_id: specs[0].program_id,
+            binary_path,
+            supports_validation_workloads: false,
+        });
+    }
     if let Some(quasar_root) = &args.quasar_root {
         specs.push(ProgramSpec {
             framework: "quasar",
@@ -411,6 +432,8 @@ fn run() -> Result<(), String> {
 
 fn parse_args() -> Result<Args, String> {
     let mut hopper_root = None;
+    let mut hopper_transfers_root = None;
+    let mut pinocchio_root = None;
     let mut quasar_root = None;
     let mut anchor_root: Option<PathBuf> = None;
     let mut anchor_v2_root: Option<PathBuf> = None;
@@ -423,6 +446,16 @@ fn parse_args() -> Result<Args, String> {
 
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--hopper-transfers-root" => {
+                hopper_transfers_root = Some(canonicalize_existing(Path::new(&next_value(
+                    &mut args, &arg,
+                )?))?)
+            }
+            "--pinocchio-root" => {
+                pinocchio_root = Some(canonicalize_existing(Path::new(&next_value(
+                    &mut args, &arg,
+                )?))?)
+            }
             "--hopper-root" => {
                 let value = args
                     .next()
@@ -548,6 +581,8 @@ fn parse_args() -> Result<Args, String> {
 
     Ok(Args {
         hopper_root,
+        hopper_transfers_root,
+        pinocchio_root,
         quasar_root,
         anchor_root,
         anchor_v2_root,

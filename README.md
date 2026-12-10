@@ -31,7 +31,7 @@ and CI surface.
 | `framework-vault-bench` | Shared Mollusk runner for cross-framework vault scenarios. |
 | `pinocchio-vault` | In-tree Anza Pinocchio baseline. |
 | `anchor-v2-vault` | Unpublished Anchor v2 alpha same-behavior fixture. |
-| `quasar-vault-current` | Quasar 0.1 same-behavior fixture. |
+| `quasar-vault-current` | Pinned Quasar `0.1.0-release` branch snapshot; beta, unaudited, and not a public release. |
 | `star-frame-vault` | Star Frame 0.30 same-behavior fixture. |
 | `anchor-vault` | Legacy opt-in Anchor comparator. |
 | `competitors.lock` | Exact source revisions for the current matrix. |
@@ -74,10 +74,11 @@ publication evidence until this lane is rerun and reviewed.
 
 ## Current five-framework vault comparison
 
-The release matrix builds Hopper, Pinocchio, Quasar, an unpublished Anchor v2
-alpha snapshot, and Star Frame with one SBF toolchain and one normalized release
-profile. It then executes the same deposit and withdraw contract under one
-Mollusk 0.15 runner backed by the Agave/SVM 4.2.1 execution crates.
+The release matrix builds Hopper, Pinocchio, a pinned Quasar beta branch
+snapshot, an unpublished Anchor v2 alpha snapshot, and Star Frame with one SBF
+toolchain and one normalized release profile. It then executes the same deposit
+and withdraw contract under one Mollusk 0.15 runner backed by the Agave/SVM
+4.2.1 execution crates.
 
 The workspace still resolves Mollusk 0.10.3 for unrelated legacy benchmark
 runners, but the five-framework runner's locked graph uses only Mollusk 0.15.0:

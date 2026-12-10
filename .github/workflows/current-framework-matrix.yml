@@ -33,7 +33,7 @@ jobs:
         with:
           repository: BluefootLabs/Hopper-Solana-Zero-copy-State-Framework
           ref: ${{ inputs.hopper_ref }}
-          path: hopper
+          path: Hopper-Solana-Zero-copy-State-Framework
           persist-credentials: false
       - name: Install pinned Rust
         # dtolnay/rust-toolchain 1.96.0 branch resolved 2026-08-16.
@@ -52,7 +52,7 @@ jobs:
         working-directory: hopper-bench
         run: |
           ./run-current-matrix.ps1 `
-            -HopperRoot ../hopper `
+            -HopperRoot ../Hopper-Solana-Zero-copy-State-Framework `
             -OutDir $env:MATRIX_OUT
       - name: Require publishable provenance
         shell: pwsh
